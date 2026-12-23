@@ -14,10 +14,10 @@ Ceremony Operations & Logistics Management System สำหรับจัดก
 > **หมายเหตุ:** เวอร์ชัน TypeScript Live Demo ใช้ in-memory demo store (ข้อมูลจะรีเซ็ตเมื่อเซิร์ฟเวอร์รีสตาร์ต)
 >
 > ระบบจำลองนี้เปิดให้ใช้งานได้ทันทีในช่วงเวลา 08:00 – 20:00 น. (ตั้งเวลาปลุกเซิร์ฟเวอร์อัตโนมัติไว้)  
-> หากเข้าใช้งานนอกช่วงเวลาดังกล่าว Backend API (Render Free Tier) อาจใช้เวลาปลุกระบบประมาณ 30–50 วินาที ในการโหลดครั้งแรก
+> หากเข้าใช้งานนอกช่วงเวลาดังกล่าว Backend API (Render Free Tier) อาจใช้เวลาปลุกระบบประมาณ 10–15 วินาที ในการโหลดครั้งแรก
 >
 > The backend API is kept awake during business hours (08:00 – 20:00 ICT / GMT+7).  
-> Outside these hours, the first request may take 30–50 seconds to wake up due to free-tier cold start (Render Free Tier).
+> Outside these hours, the first request may take 10–15 seconds to wake up due to free-tier cold start (Render Free Tier).
 
 ## เลือกเวอร์ชัน
 

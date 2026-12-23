@@ -10,6 +10,34 @@ export interface ApiResponse<T = any> {
   [key: string]: any;
 }
 
+export interface ApiLoadingState {
+  pendingCount: number;
+  hasConnectedOnce: boolean;
+}
+
+type ApiLoadingListener = (state: ApiLoadingState) => void;
+
+const loadingListeners = new Set<ApiLoadingListener>();
+let pendingCount = 0;
+let hasConnectedOnce = false;
+
+function notifyLoadingListeners() {
+  const snapshot: ApiLoadingState = { pendingCount, hasConnectedOnce };
+  loadingListeners.forEach((listener) => listener(snapshot));
+}
+
+export function getApiLoadingState(): ApiLoadingState {
+  return { pendingCount, hasConnectedOnce };
+}
+
+export function subscribeApiLoading(listener: ApiLoadingListener): () => void {
+  loadingListeners.add(listener);
+  listener(getApiLoadingState());
+  return () => {
+    loadingListeners.delete(listener);
+  };
+}
+
 export async function apiRequest<T = any>(
   endpoint: string,
   options: RequestInit = {},
@@ -21,12 +49,16 @@ export async function apiRequest<T = any>(
     ...((options.headers as Record<string, string>) || {}),
   };
 
+  pendingCount += 1;
+  notifyLoadingListeners();
+
   try {
     const res = await fetch(`${API_BASE}${endpoint}`, {
       ...options,
       headers,
     });
     const data = await res.json();
+    hasConnectedOnce = true;
     return data;
   } catch (err: any) {
     if (err?.name === "AbortError") return { success: false, error: "Request cancelled" };
@@ -36,6 +68,9 @@ export async function apiRequest<T = any>(
       error: err?.message || "Unknown error",
       message: "Connecting to the demo server. Please wait a moment and try again.",
     };
+  } finally {
+    pendingCount = Math.max(0, pendingCount - 1);
+    notifyLoadingListeners();
   }
 }
 

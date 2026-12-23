@@ -5,6 +5,7 @@ import { DemoProvider } from "@/context/DemoContext";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ThemeToggle from "@/components/layout/ThemeToggle";
+import BackendWakeupOverlay from "@/components/layout/BackendWakeupOverlay";
 import { themeInitScript } from "@/lib/theme";
 
 export const metadata = {
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <DemoProvider>
+          <BackendWakeupOverlay />
           <Navbar />
           {children}
           <Footer />
