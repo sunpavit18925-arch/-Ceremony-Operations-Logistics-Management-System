@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useSyncExternalStore, ReactNode } from "react";
 import { User, RoleType } from "../types/index";
+import { API_BASE, apiFetch } from "@/services/api";
 
 export interface DemoRoleItem {
   id: RoleType;
@@ -249,7 +250,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const resetAllData = async () => {
     setIsResetting(true);
     try {
-      await fetch("http://localhost:4000/api/demo/reset", { method: "POST" });
+      await apiFetch(`${API_BASE}/reset`, { method: "POST" });
     } catch (e) {
       console.error(e);
     }

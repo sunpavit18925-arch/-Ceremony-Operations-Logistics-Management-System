@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
+import { API_BASE, apiFetch } from "@/services/api";
 
 export default function ManageTeamPage() {
   const { currentRole } = useDemo();
@@ -20,8 +21,8 @@ export default function ManageTeamPage() {
     const load = async () => {
       const headers = { "x-demo-role": currentRole };
       const [teamRes, userRes] = await Promise.all([
-        fetch("http://localhost:4000/api/demo/teams", { headers }),
-        fetch("http://localhost:4000/api/demo/users", { headers })
+        apiFetch(`${API_BASE}/teams`, { headers }),
+        apiFetch(`${API_BASE}/users`, { headers })
       ]);
 
       const teamData = await teamRes.json();
@@ -47,7 +48,7 @@ export default function ManageTeamPage() {
     if (!newSetName.trim()) return;
 
     try {
-      const res = await fetch("http://localhost:4000/api/demo/teams", {
+      const res = await apiFetch(`${API_BASE}/teams`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -74,7 +75,7 @@ export default function ManageTeamPage() {
     if (!activeSet || !selectedStaffName) return;
 
     try {
-      const res = await fetch("http://localhost:4000/api/demo/teams/assign", {
+      const res = await apiFetch(`${API_BASE}/teams/assign`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -105,7 +106,7 @@ export default function ManageTeamPage() {
     }
 
     try {
-      const res = await fetch("http://localhost:4000/api/demo/teams/remove", {
+      const res = await apiFetch(`${API_BASE}/teams/remove`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

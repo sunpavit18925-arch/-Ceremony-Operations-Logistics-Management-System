@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
+import { API_BASE, apiFetch } from "@/services/api";
 
 export default function ManageOperation2Page() {
   const { currentRole, currentUser } = useDemo();
@@ -37,10 +38,10 @@ export default function ManageOperation2Page() {
     const load = async () => {
       const headers = { "x-demo-role": currentRole };
       const [docRes, userRes, teamRes, equipRes] = await Promise.all([
-        fetch("http://localhost:4000/api/demo/documents", { headers }),
-        fetch("http://localhost:4000/api/demo/users", { headers }),
-        fetch("http://localhost:4000/api/demo/teams", { headers }),
-        fetch("http://localhost:4000/api/demo/equipments", { headers })
+        apiFetch(`${API_BASE}/documents`, { headers }),
+        apiFetch(`${API_BASE}/users`, { headers }),
+        apiFetch(`${API_BASE}/teams`, { headers }),
+        apiFetch(`${API_BASE}/equipments`, { headers })
       ]);
 
       const docData = await docRes.json();
@@ -98,7 +99,7 @@ export default function ManageOperation2Page() {
     if (!activeDoc || !selectedCoordId) return;
 
     try {
-      const res = await fetch(`http://localhost:4000/api/demo/documents/${activeDoc.id}/assign-coordinator`, {
+      const res = await apiFetch(`${API_BASE}/documents/${activeDoc.id}/assign-coordinator`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -124,7 +125,7 @@ export default function ManageOperation2Page() {
     if (!activeDoc || !selectedTeamName) return;
 
     try {
-      const res = await fetch(`http://localhost:4000/api/demo/documents/${activeDoc.id}/assign-team`, {
+      const res = await apiFetch(`${API_BASE}/documents/${activeDoc.id}/assign-team`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -150,7 +151,7 @@ export default function ManageOperation2Page() {
     if (!activeDoc || !selectedEquipCode || equipQty < 1) return;
 
     try {
-      const res = await fetch("http://localhost:4000/api/demo/equipments/borrow", {
+      const res = await apiFetch(`${API_BASE}/equipments/borrow`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -178,7 +179,7 @@ export default function ManageOperation2Page() {
 
   const handleReturnEquip = async (borrowingId) => {
     try {
-      const res = await fetch(`http://localhost:4000/api/demo/equipments/borrowings/${borrowingId}/return`, {
+      const res = await apiFetch(`${API_BASE}/equipments/borrowings/${borrowingId}/return`, {
         method: "POST",
         headers: { "x-demo-role": currentRole }
       });

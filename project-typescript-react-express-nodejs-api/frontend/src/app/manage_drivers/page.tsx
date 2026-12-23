@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
+import { API_BASE, apiFetch } from "@/services/api";
 
 export default function ManageDriversPage() {
   const { currentRole } = useDemo();
@@ -22,9 +23,9 @@ export default function ManageDriversPage() {
     const load = async () => {
       const headers = { "x-demo-role": currentRole };
       const [userRes, typeRes, qualRes] = await Promise.all([
-        fetch("http://localhost:4000/api/demo/users", { headers }),
-        fetch("http://localhost:4000/api/demo/vehicle-types", { headers }),
-        fetch("http://localhost:4000/api/demo/drivers/qualifications", { headers })
+        apiFetch(`${API_BASE}/users`, { headers }),
+        apiFetch(`${API_BASE}/vehicle-types`, { headers }),
+        apiFetch(`${API_BASE}/drivers/qualifications`, { headers })
       ]);
 
       const userData = await userRes.json();
@@ -69,7 +70,7 @@ export default function ManageDriversPage() {
     if (!activeDriver) return;
 
     try {
-      const res = await fetch("http://localhost:4000/api/demo/drivers/qualifications", {
+      const res = await apiFetch(`${API_BASE}/drivers/qualifications`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

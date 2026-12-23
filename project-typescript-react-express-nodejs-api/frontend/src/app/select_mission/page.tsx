@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
+import { API_BASE, apiFetch } from "@/services/api";
 
 export default function SelectMissionPage() {
   const { currentRole, currentUser } = useDemo();
@@ -24,8 +25,8 @@ export default function SelectMissionPage() {
     const load = async () => {
       const headers = { "x-demo-role": currentRole };
       const [docRes, equipRes] = await Promise.all([
-        fetch("http://localhost:4000/api/demo/documents", { headers }),
-        fetch("http://localhost:4000/api/demo/equipments", { headers })
+        apiFetch(`${API_BASE}/documents`, { headers }),
+        apiFetch(`${API_BASE}/equipments`, { headers })
       ]);
 
       const docData = await docRes.json();
@@ -60,7 +61,7 @@ export default function SelectMissionPage() {
     if (!activeDoc || !selectedEquipCode || borrowQty < 1) return;
 
     try {
-      const res = await fetch("http://localhost:4000/api/demo/equipments/borrow", {
+      const res = await apiFetch(`${API_BASE}/equipments/borrow`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

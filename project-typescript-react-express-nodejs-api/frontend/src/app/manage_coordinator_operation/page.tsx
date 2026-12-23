@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
+import { API_BASE, apiFetch } from "@/services/api";
 
 export default function ManageCoordinatorOperationPage() {
   const { currentUser, currentRole } = useDemo();
@@ -17,7 +18,7 @@ export default function ManageCoordinatorOperationPage() {
 
   const fetchUsers = useCallback(() => {
     const load = async () => {
-      const res = await fetch("http://localhost:4000/api/demo/users", {
+      const res = await apiFetch(`${API_BASE}/users`, {
         headers: { "x-demo-role": currentRole }
       });
       const data = await res.json();
@@ -34,7 +35,7 @@ export default function ManageCoordinatorOperationPage() {
 
   const fetchLogs = useCallback(() => {
     const load = async () => {
-      const res = await fetch("http://localhost:4000/api/demo/logs?actions=ASSIGN_COORD,REVOKE_COORD,ASSIGN_COORDINATOR&limit=50", {
+      const res = await apiFetch(`${API_BASE}/logs?actions=ASSIGN_COORD,REVOKE_COORD,ASSIGN_COORDINATOR&limit=50`, {
         headers: { "x-demo-role": currentRole }
       });
       const data = await res.json();
@@ -72,7 +73,7 @@ export default function ManageCoordinatorOperationPage() {
     if (!selectedStaffId) return;
 
     try {
-      const res = await fetch("http://localhost:4000/api/demo/coordinators/assign", {
+      const res = await apiFetch(`${API_BASE}/coordinators/assign`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -103,7 +104,7 @@ export default function ManageCoordinatorOperationPage() {
     }
 
     try {
-      const res = await fetch("http://localhost:4000/api/demo/coordinators/revoke", {
+      const res = await apiFetch(`${API_BASE}/coordinators/revoke`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

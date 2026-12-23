@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
+import { API_BASE, apiFetch } from "@/services/api";
 
 export default function ManageVehiclesPage() {
   const { currentRole } = useDemo();
@@ -34,8 +35,8 @@ export default function ManageVehiclesPage() {
     const load = async () => {
       const headers = { "x-demo-role": currentRole };
       const [vehRes, typeRes] = await Promise.all([
-        fetch("http://localhost:4000/api/demo/vehicles", { headers }),
-        fetch("http://localhost:4000/api/demo/vehicle-types", { headers })
+        apiFetch(`${API_BASE}/vehicles`, { headers }),
+        apiFetch(`${API_BASE}/vehicle-types`, { headers })
       ]);
 
       const vehData = await vehRes.json();
@@ -64,7 +65,7 @@ export default function ManageVehiclesPage() {
   const handleAddVehicle = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch("http://localhost:4000/api/demo/vehicles", {
+      const res = await apiFetch(`${API_BASE}/vehicles`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -100,7 +101,7 @@ export default function ManageVehiclesPage() {
     if (!activeVehicle) return;
 
     try {
-      const res = await fetch(`http://localhost:4000/api/demo/vehicles/${activeVehicle.id}`, {
+      const res = await apiFetch(`${API_BASE}/vehicles/${activeVehicle.id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -133,7 +134,7 @@ export default function ManageVehiclesPage() {
     if (!window.confirm(`ยืนยันการลบรถทะเบียน ${plate} ออกจากระบบ?`)) return;
 
     try {
-      const res = await fetch(`http://localhost:4000/api/demo/vehicles/${id}`, {
+      const res = await apiFetch(`${API_BASE}/vehicles/${id}`, {
         method: "DELETE",
         headers: { "x-demo-role": currentRole }
       });
@@ -154,7 +155,7 @@ export default function ManageVehiclesPage() {
     if (!newTypeName.trim()) return;
 
     try {
-      const res = await fetch("http://localhost:4000/api/demo/vehicle-types", {
+      const res = await apiFetch(`${API_BASE}/vehicle-types`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -179,7 +180,7 @@ export default function ManageVehiclesPage() {
     if (!window.confirm(`ยืนยันการลบประเภทรถ "${typeName}"?`)) return;
 
     try {
-      const res = await fetch(`http://localhost:4000/api/demo/vehicle-types/${encodeURIComponent(typeName)}`, {
+      const res = await apiFetch(`${API_BASE}/vehicle-types/${encodeURIComponent(typeName)}`, {
         method: "DELETE",
         headers: { "x-demo-role": currentRole }
       });

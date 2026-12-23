@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
+import { API_BASE, apiFetch } from "@/services/api";
 
 export default function StaffViewOperationPage() {
   const { currentRole, currentUser } = useDemo();
@@ -13,7 +14,7 @@ export default function StaffViewOperationPage() {
 
   const fetchDocs = useCallback(() => {
     const load = async () => {
-      const res = await fetch("http://localhost:4000/api/demo/documents", {
+      const res = await apiFetch(`${API_BASE}/documents`, {
         headers: { "x-demo-role": currentRole }
       });
       const data = await res.json();

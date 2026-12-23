@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useDemo } from "@/context/DemoContext";
+import { API_BASE, apiFetch } from "@/services/api";
 
 function ManageVehicleContent() {
   const searchParams = useSearchParams();
@@ -25,9 +26,9 @@ function ManageVehicleContent() {
     const load = async () => {
       const headers = { "x-demo-role": currentRole };
       const [docRes, vehRes, userRes] = await Promise.all([
-        fetch(`http://localhost:4000/api/demo/documents/${jobId}`, { headers }),
-        fetch("http://localhost:4000/api/demo/vehicles", { headers }),
-        fetch("http://localhost:4000/api/demo/users", { headers })
+        apiFetch(`${API_BASE}/documents/${jobId}`, { headers }),
+        apiFetch(`${API_BASE}/vehicles`, { headers }),
+        apiFetch(`${API_BASE}/users`, { headers })
       ]);
 
       const docData = await docRes.json();
@@ -63,7 +64,7 @@ function ManageVehicleContent() {
     if (!chosenVeh) return;
 
     try {
-      const res = await fetch("http://localhost:4000/api/demo/vehicles/assign", {
+      const res = await apiFetch(`${API_BASE}/vehicles/assign`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

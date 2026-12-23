@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
+import { API_BASE, apiFetch } from "@/services/api";
 
 export default function StaffViewOperation2Page() {
   const { currentRole, currentUser } = useDemo();
@@ -27,8 +28,8 @@ export default function StaffViewOperation2Page() {
     const load = async () => {
       const headers = { "x-demo-role": currentRole };
       const [docRes, equipRes] = await Promise.all([
-        fetch("http://localhost:4000/api/demo/documents", { headers }),
-        fetch("http://localhost:4000/api/demo/equipments", { headers })
+        apiFetch(`${API_BASE}/documents`, { headers }),
+        apiFetch(`${API_BASE}/equipments`, { headers })
       ]);
 
       const docData = await docRes.json();
@@ -54,7 +55,7 @@ export default function StaffViewOperation2Page() {
 
   const handleAcknowledge = async (docId) => {
     try {
-      const res = await fetch(`http://localhost:4000/api/demo/documents/${docId}/acknowledge`, {
+      const res = await apiFetch(`${API_BASE}/documents/${docId}/acknowledge`, {
         method: "POST",
         headers: { "x-demo-role": currentRole }
       });
@@ -75,7 +76,7 @@ export default function StaffViewOperation2Page() {
     if (!activeDoc) return;
 
     try {
-      const res = await fetch(`http://localhost:4000/api/demo/documents/${activeDoc.id}/meeting-report`, {
+      const res = await apiFetch(`${API_BASE}/documents/${activeDoc.id}/meeting-report`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

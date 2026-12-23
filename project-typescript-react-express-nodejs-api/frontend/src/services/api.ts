@@ -1,6 +1,6 @@
 import { RoleType } from "../types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/demo";
+export const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/demo";
 
 export interface ApiResponse<T = any> {
   success: boolean;
@@ -36,6 +36,19 @@ export function subscribeApiLoading(listener: ApiLoadingListener): () => void {
   return () => {
     loadingListeners.delete(listener);
   };
+}
+
+export async function apiFetch(input: string, init?: RequestInit): Promise<Response> {
+  pendingCount += 1;
+  notifyLoadingListeners();
+  try {
+    const res = await fetch(input, init);
+    hasConnectedOnce = true;
+    return res;
+  } finally {
+    pendingCount = Math.max(0, pendingCount - 1);
+    notifyLoadingListeners();
+  }
 }
 
 export async function apiRequest<T = any>(
