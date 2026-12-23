@@ -34,7 +34,7 @@ export async function apiRequest<T = any>(
     return {
       success: false,
       error: err?.message || "Unknown error",
-      message: "ไม่สามารถเชื่อมต่อ Express.js Backend API ได้ (โปรดตรวจสอบว่ารันพอร์ต 4000 หรือไม่)",
+      message: "Connecting to the demo server. Please wait a moment and try again.",
     };
   }
 }

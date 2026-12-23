@@ -7,6 +7,18 @@ Ceremony Operations & Logistics Management System สำหรับจัดก
 ![React](https://img.shields.io/badge/React-20232A?logo=react)
 ![Express](https://img.shields.io/badge/Express-Node.js-339933)
 
+## Live Demo
+
+- **Frontend (Vercel):** `https://<your-vercel-app>.vercel.app` *(แทนที่ด้วย URL จริงหลัง deploy)*
+
+> **หมายเหตุ:** เวอร์ชัน TypeScript Live Demo ใช้ in-memory demo store (ข้อมูลจะรีเซ็ตเมื่อเซิร์ฟเวอร์รีสตาร์ต)
+>
+> ระบบจำลองนี้เปิดให้ใช้งานได้ทันทีในช่วงเวลา 08:00 – 20:00 น. (ตั้งเวลาปลุกเซิร์ฟเวอร์อัตโนมัติไว้)  
+> หากเข้าใช้งานนอกช่วงเวลาดังกล่าว Backend API (Render Free Tier) อาจใช้เวลาปลุกระบบประมาณ 30–50 วินาที ในการโหลดครั้งแรก
+>
+> The backend API is kept awake during business hours (08:00 – 20:00 ICT / GMT+7).  
+> Outside these hours, the first request may take 30–50 seconds to wake up due to free-tier cold start (Render Free Tier).
+
 ## เลือกเวอร์ชัน
 
 | เวอร์ชัน | เทคโนโลยีและการทำงาน | ข้อมูลตัวอย่าง | คู่มือติดตั้ง |

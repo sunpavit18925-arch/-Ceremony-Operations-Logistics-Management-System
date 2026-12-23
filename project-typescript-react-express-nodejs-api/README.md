@@ -6,6 +6,18 @@ Full Stack Demo ใช้ React ผ่าน Next.js เป็นหน้าเ
 
 เวอร์ชันนี้ใช้ข้อมูลจำลองในหน่วยความจำของ API ไม่ต้องติดตั้ง MySQL ข้อมูลที่แก้ไขจะกลับสู่ค่าเริ่มต้นเมื่อรีสตาร์ต API หรือกด Reset Demo และไม่เชื่อมกับฐานข้อมูลของเวอร์ชัน PHP
 
+## Live Demo
+
+- **Frontend (Vercel):** `https://<your-vercel-app>.vercel.app` *(แทนที่ด้วย URL จริงหลัง deploy)*
+
+> **หมายเหตุ:** ระบบเดโมใช้ in-memory store (ข้อมูลจะรีเซ็ตเมื่อเซิร์ฟเวอร์รีสตาร์ต)
+>
+> ระบบจำลองนี้เปิดให้ใช้งานได้ทันทีในช่วงเวลา 08:00 – 20:00 น. (ตั้งเวลาปลุกเซิร์ฟเวอร์อัตโนมัติไว้)  
+> หากเข้าใช้งานนอกช่วงเวลาดังกล่าว Backend API (Render Free Tier) อาจใช้เวลาปลุกระบบประมาณ 30–50 วินาที ในการโหลดครั้งแรก
+>
+> The backend API is kept awake during business hours (08:00 – 20:00 ICT / GMT+7).  
+> Outside these hours, the first request may take 30–50 seconds to wake up due to free-tier cold start (Render Free Tier).
+
 ## เทคโนโลยีและโครงสร้าง
 
 | ส่วน | เทคโนโลยี |

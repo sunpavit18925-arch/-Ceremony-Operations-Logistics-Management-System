@@ -8,8 +8,18 @@ export const createApp = (): Application => {
   const app: Application = express();
 
   // Middleware
+  const allowedOrigins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:3001",
+    "http://127.0.0.1:3001",
+    ...(process.env.FRONTEND_URL
+      ? process.env.FRONTEND_URL.split(",").map((url) => url.trim()).filter(Boolean)
+      : []),
+  ];
+
   app.use(cors({
-    origin: ["http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:3001", "http://127.0.0.1:3001"],
+    origin: allowedOrigins,
     credentials: true
   }));
   app.use(express.json());
