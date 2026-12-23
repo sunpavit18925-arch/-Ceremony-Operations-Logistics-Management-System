@@ -412,7 +412,14 @@ export default function Admin2Page() {
                       </tr>
                     </thead>
                     <tbody>
-                      {filteredDocs.length === 0 ? (
+                      {loading ? (
+                        <tr>
+                          <td colSpan={5} className="text-center py-5 text-muted border-0">
+                            <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                            <div className="fw-semibold">กำลังโหลดข้อมูลงานหนังสือ...</div>
+                          </td>
+                        </tr>
+                      ) : filteredDocs.length === 0 ? (
                         <tr>
                           <td colSpan={5} className="text-center py-5 text-muted border-0">
                             <i className="bi bi-search fs-1 d-block mb-3 opacity-50"></i>

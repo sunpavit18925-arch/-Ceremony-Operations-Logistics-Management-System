@@ -8,6 +8,7 @@ import { api } from "@/services/api";
 export default function AdminPage() {
   const { currentRole, isInitialized } = useDemo();
   const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
@@ -17,6 +18,7 @@ export default function AdminPage() {
   const [sectionOverrides, setSectionOverrides] = useState<Partial<Record<"op" | "veh" | "adm" | "pen", boolean>>>({});
 
   const fetchUsers = useCallback(() => {
+    setLoading(true);
     const load = async () => {
       const res = await api.getUsers(currentRole);
       return { res };
@@ -24,9 +26,13 @@ export default function AdminPage() {
     return load().then(({ res }) => {
       if (res.success) {
         setUsers(res.data);
+      } else {
+        setErrorMsg(res.message || res.error || "ไม่สามารถโหลดข้อมูลผู้ใช้งานได้");
       }
     }).catch((err) => {
       console.error(err);
+    }).finally(() => {
+      setLoading(false);
     });
   }, [currentRole]);
 
@@ -108,6 +114,15 @@ export default function AdminPage() {
   };
 
   const renderTable = (userList) => {
+    if (loading) {
+      return (
+        <div className="text-center py-5 text-muted">
+          <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+          <div className="fw-semibold">กำลังโหลดข้อมูลผู้ใช้งาน...</div>
+        </div>
+      );
+    }
+
     if (userList.length === 0) {
       return (
         <div className="text-center py-5 text-muted">
