@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import { useDemo } from "@/context/DemoContext";
@@ -9,6 +9,7 @@ export default function VehiclesPage() {
   const [vehicles, setVehicles] = useState([]);
   const [assignments, setAssignments] = useState([]);
   const [pendingDocs, setPendingDocs] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   // Modal State
   const [showModal, setShowModal] = useState(false);
@@ -19,8 +20,9 @@ export default function VehiclesPage() {
     assistant1: "กิตติ พร้อมลงพื้นที่",
   });
 
-  const fetchData = useCallback(() =>
-    Promise.all([
+  const fetchData = useCallback(() => {
+    setLoading(true);
+    return Promise.all([
       api.getVehicles(currentRole),
       api.getDocuments({}, currentRole),
     ]).then(([resVeh, resDocs]) => {
@@ -31,7 +33,8 @@ export default function VehiclesPage() {
       if (resDocs.success) {
         setPendingDocs(resDocs.data.filter((d) => !d.vehicleAssigned));
       }
-    }), [currentRole]);
+    }).finally(() => setLoading(false));
+  }, [currentRole]);
 
   useEffect(() => {
     fetchData();
@@ -128,7 +131,14 @@ export default function VehiclesPage() {
                 </tr>
               </thead>
               <tbody>
-                {assignments.map((a) => (
+                {loading ? (
+                  <tr>
+                    <td colSpan={6} className="text-center py-5 text-muted">
+                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                      <div className="fw-semibold">กำลังโหลดข้อมูลยานพาหนะ...</div>
+                    </td>
+                  </tr>
+                ) : assignments.map((a) => (
                   <tr key={a.id}>
                     <td><span className="fw-bold text-primary">{a.docNumber}</span></td>
                     <td><div className="fw-semibold text-dark">{a.docName}</div></td>

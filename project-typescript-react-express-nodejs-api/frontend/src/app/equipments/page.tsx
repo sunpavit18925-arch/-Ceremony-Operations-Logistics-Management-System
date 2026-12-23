@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useCallback } from "react";
 import { useDemo } from "@/context/DemoContext";
@@ -9,6 +9,7 @@ export default function EquipmentsPage() {
   const [equipments, setEquipments] = useState([]);
   const [borrowings, setBorrowings] = useState([]);
   const [documents, setDocuments] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   // Modal State
   const [showModal, setShowModal] = useState(false);
@@ -18,8 +19,9 @@ export default function EquipmentsPage() {
     quantity: 1,
   });
 
-  const fetchData = useCallback(() =>
-    Promise.all([
+  const fetchData = useCallback(() => {
+    setLoading(true);
+    return Promise.all([
       api.getEquipments(currentRole),
       api.getDocuments({}, currentRole),
     ]).then(([resEq, resDocs]) => {
@@ -28,7 +30,8 @@ export default function EquipmentsPage() {
         setBorrowings(resEq.borrowings || []);
       }
       if (resDocs.success) setDocuments(resDocs.data);
-    }), [currentRole]);
+    }).finally(() => setLoading(false));
+  }, [currentRole]);
 
   useEffect(() => {
     fetchData();
@@ -135,7 +138,14 @@ export default function EquipmentsPage() {
                 </tr>
               </thead>
               <tbody>
-                {borrowings.map((b) => (
+                {loading ? (
+                  <tr>
+                    <td colSpan={7} className="text-center py-5 text-muted">
+                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                      <div className="fw-semibold">กำลังโหลดข้อมูลอุปกรณ์...</div>
+                    </td>
+                  </tr>
+                ) : borrowings.map((b) => (
                   <tr key={b.id}>
                     <td><span className="font-monospace fw-bold">{b.equipmentCode}</span></td>
                     <td><span className="fw-semibold text-dark">{b.equipmentName}</span></td>

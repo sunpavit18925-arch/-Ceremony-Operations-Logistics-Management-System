@@ -169,10 +169,10 @@ function getSession(): DemoSession {
     let user = DEFAULT_USERS[0];
     let role = user.role;
     try {
-      const saved = localStorage.getItem("pabpla_demo_user");
+      const saved = sessionStorage.getItem("pabpla_demo_user");
       if (saved) {
         user = JSON.parse(saved) as User;
-        role = (localStorage.getItem("pabpla_demo_role") as RoleType) || user.role;
+        role = (sessionStorage.getItem("pabpla_demo_role") as RoleType) || user.role;
       }
     } catch {
       // Use the default demo account when browser storage is unavailable.
@@ -183,16 +183,8 @@ function getSession(): DemoSession {
 }
 
 function subscribeSession(onChange: () => void) {
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === null || event.key === "pabpla_demo_user" || event.key === "pabpla_demo_role") {
-      browserSession = undefined;
-      onChange();
-    }
-  };
-  window.addEventListener("storage", onStorage);
   window.addEventListener(sessionEvent, onChange);
   return () => {
-    window.removeEventListener("storage", onStorage);
     window.removeEventListener(sessionEvent, onChange);
   };
 }
@@ -201,11 +193,11 @@ function updateSession(session: DemoSession) {
   browserSession = session;
   try {
     if (session.currentUser) {
-      localStorage.setItem("pabpla_demo_user", JSON.stringify(session.currentUser));
-      localStorage.setItem("pabpla_demo_role", session.currentRole);
+      sessionStorage.setItem("pabpla_demo_user", JSON.stringify(session.currentUser));
+      sessionStorage.setItem("pabpla_demo_role", session.currentRole);
     } else {
-      localStorage.removeItem("pabpla_demo_user");
-      localStorage.removeItem("pabpla_demo_role");
+      sessionStorage.removeItem("pabpla_demo_user");
+      sessionStorage.removeItem("pabpla_demo_role");
     }
   } catch {
     // The current tab can still use the demo with browser storage blocked.

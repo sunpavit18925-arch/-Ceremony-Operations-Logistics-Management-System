@@ -9,6 +9,7 @@ import { api } from "@/services/api";
 export default function HomeHeadOperationPage() {
   const { currentUser, currentRole } = useDemo();
   const [unassignedCount, setUnassignedCount] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   const is_super = currentRole === "super_admin";
   const user_fullname = currentUser ? `${currentUser.fname || ''} ${currentUser.lname || ''}`.trim() : "หัวหน้าฝ่ายปฏิบัติการ";
@@ -17,10 +18,15 @@ export default function HomeHeadOperationPage() {
 
   useEffect(() => {
     async function loadStats() {
-      const res = await api.getDocuments({}, currentRole);
-      if (res.success) {
-        const count = res.data.filter(d => !d.assignedToId || d.coordinator === "ยังไม่กำหนด").length;
-        setUnassignedCount(count);
+      setLoading(true);
+      try {
+        const res = await api.getDocuments({}, currentRole);
+        if (res.success) {
+          const count = res.data.filter(d => !d.assignedToId || d.coordinator === "ยังไม่กำหนด").length;
+          setUnassignedCount(count);
+        }
+      } finally {
+        setLoading(false);
       }
     }
     loadStats();
@@ -75,7 +81,13 @@ export default function HomeHeadOperationPage() {
             <Link href="/manage_operation2" className="role-card text-decoration-none">
               <div className="role-icon position-relative d-inline-block">
                 <i className="bi bi-person-badge text-info"></i>
-                {unassignedCount > 0 && (
+                {loading ? (
+                  <span
+                    className="position-absolute top-0 start-100 translate-middle spinner-border spinner-border-sm text-primary"
+                    role="status"
+                    aria-label="กำลังโหลดจำนวนงาน"
+                  />
+                ) : unassignedCount > 0 && (
                   <span
                     className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
                     style={{ fontSize: "0.75rem" }}

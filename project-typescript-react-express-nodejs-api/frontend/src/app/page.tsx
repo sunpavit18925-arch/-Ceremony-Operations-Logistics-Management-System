@@ -1,20 +1,14 @@
 "use client";
 
 import React, { Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useDemo } from "@/context/DemoContext";
+import { useSearchParams } from "next/navigation";
 import SystemBrand, { ComsLogo } from "@/components/branding/SystemBrand";
 
 function LoginContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const { currentUser, loginAsRole } = useDemo();
   const loggedOut = searchParams.get("logged_out") === "1";
 
-  const handleRoleSelect = (roleId) => {
-    loginAsRole(roleId);
-    router.push("/welcome");
-  };
+  const roleHref = (roleId: string) => `/welcome?role=${encodeURIComponent(roleId)}`;
 
   return (
     <div
@@ -72,81 +66,89 @@ function LoginContent() {
             </small>
           </div>
           <p className="text-muted small mb-3" style={{ fontSize: "0.8rem" }}>
-            สามารถเลือกทดสอบสิทธิ์ของแต่ละบทบาทได้ทันที
+            สามารถเลือกทดสอบสิทธิ์ของแต่ละบทบาทได้ทันที (แต่ละบทบาทจะเปิดในแท็บใหม่แยกกัน)
           </p>
 
           <div className="d-flex flex-wrap gap-1">
-            <button
-              type="button"
-              onClick={() => handleRoleSelect("super_admin")}
+            <a
+              href={roleHref("super_admin")}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-outline-danger role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-shield-shaded me-1"></i> Super Admin
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => handleRoleSelect("admin")}
+            <a
+              href={roleHref("admin")}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-outline-dark role-btn role-btn-admin"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-person-fill-gear me-1"></i> Admin
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => handleRoleSelect("head_operation")}
+            <a
+              href={roleHref("head_operation")}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-outline-warning role-btn text-dark"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-person-badge-fill me-1"></i> หน.ปฏิบัติการ
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => handleRoleSelect("coordinator_operation")}
+            <a
+              href={roleHref("coordinator_operation")}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-outline-info role-btn text-dark"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-clipboard-check-fill me-1"></i> ผู้ประสานงาน
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => handleRoleSelect("staff_operation")}
+            <a
+              href={roleHref("staff_operation")}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-outline-primary role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-person-workspace me-1"></i> จนท.ปฏิบัติการ
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => handleRoleSelect("head_vehicle")}
+            <a
+              href={roleHref("head_vehicle")}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-outline-success role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-truck-front-fill me-1"></i> หน.ยานยนต์
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => handleRoleSelect("staff_vehicle")}
+            <a
+              href={roleHref("staff_vehicle")}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-outline-secondary role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-car-front-fill me-1"></i> จนท.ยานยนต์
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => handleRoleSelect("pending")}
+            <a
+              href={roleHref("pending")}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-outline-light text-muted border role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-hourglass-split me-1"></i> รออนุมัติ
-            </button>
+            </a>
           </div>
 
           {/* <hr className="my-2 border-secondary-subtle" />
@@ -154,6 +156,28 @@ function LoginContent() {
             * รหัสผ่านสำหรับบัญชีทดสอบทุกบทบาทคือ <code>password123</code>
           </small> */}
         </div>
+
+        <a
+          href="/workflow"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-primary w-100 mt-3 d-flex align-items-center justify-content-center gap-2 shadow-sm"
+          style={{
+            borderRadius: "12px",
+            padding: "10px 16px",
+            fontSize: "0.9rem",
+            fontWeight: 500,
+            background: "linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)",
+            border: "none"
+          }}
+        >
+          <i className="bi bi-diagram-3-fill"></i>
+          <span>ดูผังการทำงาน &amp; หน้าที่แต่ละ Role (Flowchart)</span>
+          <i className="bi bi-box-arrow-up-right small opacity-75"></i>
+        </a>
+        <small className="text-muted d-block mt-1" style={{ fontSize: "0.73rem" }}>
+          เปิดในแท็บใหม่ — แนะนำสำหรับ HR / Tech Lead เพื่อเข้าใจภาพรวมก่อนทดสอบระบบ
+        </small>
 
         <div className="mt-4 text-center">
           <small className="text-muted d-inline-flex align-items-center justify-content-center gap-2" style={{ fontSize: "0.75rem" }}>

@@ -333,7 +333,14 @@ export default function ManageVehiclesPage() {
                 </tr>
               </thead>
               <tbody>
-                {filteredVehicles.length === 0 ? (
+                {loading ? (
+                  <tr>
+                    <td colSpan={5} className="text-center py-5 text-muted">
+                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                      <div className="fw-semibold">กำลังโหลดข้อมูลยานพาหนะ...</div>
+                    </td>
+                  </tr>
+                ) : filteredVehicles.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="text-center py-5 text-muted">
                       ไม่พบข้อมูลยานพาหนะในระบบ

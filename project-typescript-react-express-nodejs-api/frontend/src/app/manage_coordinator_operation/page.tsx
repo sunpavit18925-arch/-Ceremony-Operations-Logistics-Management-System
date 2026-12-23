@@ -287,7 +287,12 @@ export default function ManageCoordinatorOperationPage() {
                 </div>
 
                 <div style={{ minHeight: "300px" }}>
-                  {filteredCoordinators.length === 0 ? (
+                  {loading ? (
+                    <div className="text-center py-5 text-muted">
+                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                      <div className="fw-semibold">กำลังโหลดรายชื่อผู้ประสานงาน...</div>
+                    </div>
+                  ) : filteredCoordinators.length === 0 ? (
                     <div className="text-center py-5">
                       <i className="bi bi-people text-muted fs-1 opacity-50 mb-3 d-block"></i>
                       <h6 className="text-muted fw-bold">ไม่พบรายชื่อผู้ประสานงาน</h6>

@@ -8,11 +8,16 @@ import { api } from "@/services/api";
 export default function DashboardPage() {
   const { currentRole } = useDemo();
   const [stats, setStats] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  const fetchStats = useCallback(() =>
-    api.getDashboard(currentRole).then((res) => {
-      if (res.success) setStats(res.data);
-    }), [currentRole]);
+  const fetchStats = useCallback(() => {
+    setLoading(true);
+    return api.getDashboard(currentRole)
+      .then((res) => {
+        if (res.success) setStats(res.data);
+      })
+      .finally(() => setLoading(false));
+  }, [currentRole]);
 
   useEffect(() => {
     fetchStats();
@@ -110,7 +115,14 @@ export default function DashboardPage() {
                 </tr>
               </thead>
               <tbody>
-                {stats?.recentLogs && stats.recentLogs.map((log, idx) => (
+                {loading ? (
+                  <tr>
+                    <td colSpan={5} className="text-center py-5 text-muted">
+                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                      <div className="fw-semibold">กำลังโหลดข้อมูลแดชบอร์ด...</div>
+                    </td>
+                  </tr>
+                ) : stats?.recentLogs && stats.recentLogs.map((log, idx) => (
                   <tr key={log.id}>
                     <td className="text-center text-muted">{idx + 1}</td>
                     <td>

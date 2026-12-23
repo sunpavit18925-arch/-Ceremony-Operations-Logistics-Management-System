@@ -168,7 +168,14 @@ export default function SelectMissionPage() {
                 </tr>
               </thead>
               <tbody>
-                {filteredDocs.length === 0 ? (
+                {loading ? (
+                  <tr>
+                    <td colSpan={isHead ? 4 : 3} className="text-center py-5 text-muted">
+                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                      <div className="fw-semibold">กำลังโหลดข้อมูลภารกิจ...</div>
+                    </td>
+                  </tr>
+                ) : filteredDocs.length === 0 ? (
                   <tr>
                     <td colSpan={isHead ? 4 : 3} className="text-center py-5">
                       <i className="bi bi-search text-muted fs-1 opacity-50 mb-3 d-block"></i>

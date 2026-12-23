@@ -297,7 +297,14 @@ export default function ManageOperation2Page() {
                 </tr>
               </thead>
               <tbody>
-                {filteredDocs.length === 0 ? (
+                {loading ? (
+                  <tr>
+                    <td colSpan={7} className="text-center py-5 text-muted">
+                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                      <div className="fw-semibold">กำลังโหลดข้อมูลภารกิจ...</div>
+                    </td>
+                  </tr>
+                ) : filteredDocs.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="text-center py-5 text-muted">
                       <i className="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>

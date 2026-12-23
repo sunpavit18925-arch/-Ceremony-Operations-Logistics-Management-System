@@ -16,8 +16,10 @@ export default function ManageTeamPage() {
   const [newSetName, setNewSetName] = useState("");
   const [selectedStaffName, setSelectedStaffName] = useState("");
   const [alertMsg, setAlertMsg] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   const fetchTeamsAndStaff = useCallback(() => {
+    setLoading(true);
     const load = async () => {
       const headers = { "x-demo-role": currentRole };
       const [teamRes, userRes] = await Promise.all([
@@ -36,6 +38,8 @@ export default function ManageTeamPage() {
       }
     }).catch((err) => {
       console.error(err);
+    }).finally(() => {
+      setLoading(false);
     });
   }, [currentRole]);
 
@@ -212,7 +216,14 @@ export default function ManageTeamPage() {
                 </tr>
               </thead>
               <tbody>
-                {filteredTeams.length === 0 ? (
+                {loading ? (
+                  <tr>
+                    <td colSpan={2} className="text-center py-5 text-muted">
+                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                      <div className="fw-semibold">กำลังโหลดข้อมูลชุดปฏิบัติงาน...</div>
+                    </td>
+                  </tr>
+                ) : filteredTeams.length === 0 ? (
                   <tr>
                     <td colSpan={2} className="text-center py-5 text-muted">
                       <i className="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>

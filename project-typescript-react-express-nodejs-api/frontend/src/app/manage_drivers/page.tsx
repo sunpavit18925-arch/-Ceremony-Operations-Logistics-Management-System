@@ -139,7 +139,14 @@ export default function ManageDriversPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {drivers.length === 0 ? (
+                  {loading ? (
+                    <tr>
+                      <td colSpan={isHead ? 5 : 4} className="text-center py-5 text-muted">
+                        <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                        <div className="fw-semibold">กำลังโหลดข้อมูลพนักงานขับรถ...</div>
+                      </td>
+                    </tr>
+                  ) : drivers.length === 0 ? (
                     <tr>
                       <td colSpan={isHead ? 5 : 4} className="text-center text-muted py-4">
                         ไม่พบบุคลากรฝ่ายยานยนต์ในระบบ

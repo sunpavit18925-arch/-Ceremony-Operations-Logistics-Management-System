@@ -1,14 +1,35 @@
 "use client";
 
-import React from "react";
+import React, { Suspense, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useDemo } from "@/context/DemoContext";
 import SystemBrand from "@/components/branding/SystemBrand";
+import { RoleType } from "@/types";
 
-export default function WelcomePage() {
+const VALID_ROLES: RoleType[] = [
+  "super_admin",
+  "admin",
+  "head_operation",
+  "coordinator_operation",
+  "staff_operation",
+  "head_vehicle",
+  "staff_vehicle",
+  "pending",
+];
+
+function WelcomeContent() {
   const router = useRouter();
-  const { currentUser, currentRole, isInitialized, logout } = useDemo();
+  const searchParams = useSearchParams();
+  const { currentUser, currentRole, isInitialized, loginAsRole, logout } = useDemo();
+  const roleParam = searchParams.get("role") as RoleType | null;
+  const hasValidRoleParam = Boolean(roleParam && VALID_ROLES.includes(roleParam));
+
+  useEffect(() => {
+    if (isInitialized && hasValidRoleParam && roleParam && currentRole !== roleParam) {
+      loginAsRole(roleParam);
+    }
+  }, [isInitialized, hasValidRoleParam, roleParam, currentRole, loginAsRole]);
 
   const roleNameTh = {
     super_admin: "ผู้ดูแลระบบสูงสุด (Super Admin)",
@@ -21,7 +42,11 @@ export default function WelcomePage() {
     pending: "รออนุมัติสิทธิ์การใช้งาน"
   };
 
-  const effectiveRole = isInitialized && currentUser ? currentRole : "admin";
+  const effectiveRole = hasValidRoleParam && roleParam
+    ? roleParam
+    : isInitialized && currentUser
+    ? currentRole
+    : "admin";
 
   let targetPage = "/home_admin";
   switch (effectiveRole) {
@@ -180,6 +205,14 @@ export default function WelcomePage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function WelcomePage() {
+  return (
+    <Suspense fallback={<div className="text-center p-5">กำลังโหลด...</div>}>
+      <WelcomeContent />
+    </Suspense>
   );
 }
 

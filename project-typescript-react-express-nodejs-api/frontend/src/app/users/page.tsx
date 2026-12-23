@@ -8,11 +8,16 @@ export default function UsersPage() {
   const { currentRole, roles, showNotice } = useDemo();
   const [users, setUsers] = useState([]);
   const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(true);
 
-  const fetchUsers = useCallback(() =>
-    api.getUsers(currentRole).then((res) => {
-      if (res.success) setUsers(res.data);
-    }), [currentRole]);
+  const fetchUsers = useCallback(() => {
+    setLoading(true);
+    return api.getUsers(currentRole)
+      .then((res) => {
+        if (res.success) setUsers(res.data);
+      })
+      .finally(() => setLoading(false));
+  }, [currentRole]);
 
   useEffect(() => {
     fetchUsers();
@@ -122,7 +127,14 @@ export default function UsersPage() {
               </tr>
             </thead>
             <tbody>
-              {filteredUsers.map((u, idx) => (
+              {loading ? (
+                <tr>
+                  <td colSpan={5} className="text-center py-5 text-muted">
+                    <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                    <div className="fw-semibold">กำลังโหลดข้อมูลผู้ใช้งาน...</div>
+                  </td>
+                </tr>
+              ) : filteredUsers.map((u, idx) => (
                 <tr key={u.id}>
                   <td className="text-center text-muted">{idx + 1}</td>
                   <td>

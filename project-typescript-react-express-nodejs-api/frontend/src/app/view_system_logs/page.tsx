@@ -95,11 +95,18 @@ export default function ViewSystemLogsPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredLogs.length === 0 ? (
+                  {loading ? (
+                    <tr>
+                      <td colSpan={4} className="text-center py-5 text-muted">
+                        <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                        <div className="fw-semibold">กำลังโหลดประวัติการทำงาน...</div>
+                      </td>
+                    </tr>
+                  ) : filteredLogs.length === 0 ? (
                     <tr>
                       <td colSpan={4} className="text-center py-5 text-muted">
                         <i className="bi bi-clock-history fs-1 d-block mb-2 text-secondary"></i>
-                        {loading ? "กำลังโหลดข้อมูล..." : "ไม่พบบันทึกประวัติระบบ"}
+                        ไม่พบบันทึกประวัติระบบ
                       </td>
                     </tr>
                   ) : (

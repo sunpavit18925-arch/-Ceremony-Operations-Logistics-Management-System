@@ -95,7 +95,16 @@ function ManageVehicleContent() {
     }
   };
 
-  if (!document && !loading) {
+  if (loading) {
+    return (
+      <div className="container py-5 text-center text-muted">
+        <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+        <div className="fw-semibold">กำลังโหลดข้อมูลภารกิจและยานพาหนะ...</div>
+      </div>
+    );
+  }
+
+  if (!document) {
     return (
       <div className="container py-5 text-center">
         <h4>ไม่พบข้อมูลภารกิจรหัสนี้</h4>

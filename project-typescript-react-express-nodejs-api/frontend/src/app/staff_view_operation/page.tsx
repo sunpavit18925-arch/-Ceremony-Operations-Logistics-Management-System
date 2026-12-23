@@ -78,7 +78,14 @@ export default function StaffViewOperationPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {documents.length === 0 ? (
+                  {loading ? (
+                    <tr>
+                      <td colSpan={4} className="text-center py-5 text-muted">
+                        <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
+                        <div className="fw-semibold">กำลังโหลดข้อมูลงานที่ได้รับมอบหมาย...</div>
+                      </td>
+                    </tr>
+                  ) : documents.length === 0 ? (
                     <tr>
                       <td colSpan={4} className="text-center py-5 text-muted">
                         ยังไม่มีงานในขณะนี้
