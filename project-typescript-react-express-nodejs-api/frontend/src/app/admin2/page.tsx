@@ -6,6 +6,7 @@ import { useDemo } from "@/context/DemoContext";
 import { api } from "@/services/api";
 import { usePagedResource } from "@/hooks/usePagedResource";
 import Pagination from "@/components/Pagination";
+import { TableSkeletonRows } from "@/components/ui/SkeletonLoader";
 import type { Document } from "@/types";
 
 interface ProvinceData {
@@ -413,12 +414,7 @@ export default function Admin2Page() {
                     </thead>
                     <tbody>
                       {loading ? (
-                        <tr>
-                          <td colSpan={5} className="text-center py-5 text-muted border-0">
-                            <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                            <div className="fw-semibold">กำลังโหลดข้อมูลงานหนังสือ...</div>
-                          </td>
-                        </tr>
+                        <TableSkeletonRows cols={5} rows={6} />
                       ) : filteredDocs.length === 0 ? (
                         <tr>
                           <td colSpan={5} className="text-center py-5 text-muted border-0">

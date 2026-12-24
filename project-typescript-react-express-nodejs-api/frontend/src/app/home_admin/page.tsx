@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
 import SystemBrand from "@/components/branding/SystemBrand";
+import { prefetchApi } from "@/services/api";
 
 export default function HomeAdminPage() {
   const { currentUser, currentRole } = useDemo();
@@ -11,6 +12,13 @@ export default function HomeAdminPage() {
   const user_fullname = currentUser ? `${currentUser.fname || ''} ${currentUser.lname || ''}`.trim() : "ผู้ดูแลระบบ";
   const depart_name = currentUser?.department || "ศูนย์เทคโนโลยีสารสนเทศ";
   const role_banner_text = is_super ? "เห็นเมนูผู้ดูแลระบบ" : "ผู้ดูแลระบบ";
+
+  // Warm the SWR cache in the background while keeping real API calls intact.
+  useEffect(() => {
+    prefetchApi("/users", currentRole);
+    prefetchApi("/documents?page=1&limit=25&search=", currentRole);
+    prefetchApi("/logs?page=1&limit=25&search=", currentRole);
+  }, [currentRole]);
 
   return (
     <div>

@@ -21,6 +21,34 @@ const loadingListeners = new Set<ApiLoadingListener>();
 let pendingCount = 0;
 let hasConnectedOnce = false;
 
+// In-memory Stale-While-Revalidate (SWR) cache for GET requests.
+// Real API calls still run on every mount/refresh to keep data fresh
+// and preserve full API integration visibility.
+const responseCache = new Map<string, ApiResponse<any>>();
+
+function getCacheKey(endpoint: string, demoRole: RoleType | string): string {
+  return `${demoRole}:${endpoint}`;
+}
+
+export function getCachedApiResponse<T = any>(
+  endpoint: string,
+  demoRole: RoleType | string = "super_admin"
+): ApiResponse<T> | undefined {
+  return responseCache.get(getCacheKey(endpoint, demoRole)) as ApiResponse<T> | undefined;
+}
+
+export function clearApiCache(): void {
+  responseCache.clear();
+}
+
+export function prefetchApi(
+  endpoint: string,
+  demoRole: RoleType | string = "super_admin"
+): void {
+  if (responseCache.has(getCacheKey(endpoint, demoRole))) return;
+  void apiRequest(endpoint, { silent: true }, demoRole);
+}
+
 function notifyLoadingListeners() {
   const snapshot: ApiLoadingState = { pendingCount, hasConnectedOnce };
   loadingListeners.forEach((listener) => listener(snapshot));
@@ -51,27 +79,43 @@ export async function apiFetch(input: string, init?: RequestInit): Promise<Respo
   }
 }
 
+export interface ApiRequestOptions extends RequestInit {
+  silent?: boolean;
+}
+
 export async function apiRequest<T = any>(
   endpoint: string,
-  options: RequestInit = {},
+  options: ApiRequestOptions = {},
   demoRole: RoleType | string = "super_admin"
 ): Promise<ApiResponse<T>> {
+  const { silent = false, ...fetchOptions } = options;
+  const method = (fetchOptions.method || "GET").toUpperCase();
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     "x-demo-role": demoRole,
-    ...((options.headers as Record<string, string>) || {}),
+    ...((fetchOptions.headers as Record<string, string>) || {}),
   };
 
-  pendingCount += 1;
-  notifyLoadingListeners();
+  if (!silent) {
+    pendingCount += 1;
+    notifyLoadingListeners();
+  }
 
   try {
     const res = await fetch(`${API_BASE}${endpoint}`, {
-      ...options,
+      ...fetchOptions,
       headers,
     });
     const data = await res.json();
     hasConnectedOnce = true;
+    if (data?.success) {
+      if (method === "GET") {
+        responseCache.set(getCacheKey(endpoint, demoRole), data);
+      } else {
+        // Invalidate cache after mutations so fresh server data is displayed.
+        clearApiCache();
+      }
+    }
     return data;
   } catch (err: any) {
     if (err?.name === "AbortError") return { success: false, error: "Request cancelled" };
@@ -82,8 +126,10 @@ export async function apiRequest<T = any>(
       message: "Connecting to the demo server. Please wait a moment and try again.",
     };
   } finally {
-    pendingCount = Math.max(0, pendingCount - 1);
-    notifyLoadingListeners();
+    if (!silent) {
+      pendingCount = Math.max(0, pendingCount - 1);
+      notifyLoadingListeners();
+    }
   }
 }
 

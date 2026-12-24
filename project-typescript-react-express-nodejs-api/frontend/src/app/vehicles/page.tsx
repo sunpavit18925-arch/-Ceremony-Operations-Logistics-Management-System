@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useDemo } from "@/context/DemoContext";
 import { api } from "@/services/api";
+import { TableSkeletonRows } from "@/components/ui/SkeletonLoader";
 
 export default function VehiclesPage() {
   const { currentRole, showNotice } = useDemo();
@@ -132,12 +133,7 @@ export default function VehiclesPage() {
               </thead>
               <tbody>
                 {loading ? (
-                  <tr>
-                    <td colSpan={6} className="text-center py-5 text-muted">
-                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                      <div className="fw-semibold">กำลังโหลดข้อมูลยานพาหนะ...</div>
-                    </td>
-                  </tr>
+                  <TableSkeletonRows cols={6} rows={5} />
                 ) : assignments.map((a) => (
                   <tr key={a.id}>
                     <td><span className="fw-bold text-primary">{a.docNumber}</span></td>

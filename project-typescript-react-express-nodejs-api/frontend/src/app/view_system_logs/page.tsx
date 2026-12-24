@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
 import { usePagedResource } from "@/hooks/usePagedResource";
 import Pagination from "@/components/Pagination";
+import { TableSkeletonRows } from "@/components/ui/SkeletonLoader";
 import type { SystemLog } from "@/types";
 
 export default function ViewSystemLogsPage() {
@@ -96,12 +97,7 @@ export default function ViewSystemLogsPage() {
                 </thead>
                 <tbody>
                   {loading ? (
-                    <tr>
-                      <td colSpan={4} className="text-center py-5 text-muted">
-                        <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                        <div className="fw-semibold">กำลังโหลดประวัติการทำงาน...</div>
-                      </td>
-                    </tr>
+                    <TableSkeletonRows cols={4} rows={6} />
                   ) : filteredLogs.length === 0 ? (
                     <tr>
                       <td colSpan={4} className="text-center py-5 text-muted">

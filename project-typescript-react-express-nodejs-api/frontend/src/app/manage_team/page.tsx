@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
 import { API_BASE, apiFetch } from "@/services/api";
+import { TableSkeletonRows } from "@/components/ui/SkeletonLoader";
 
 export default function ManageTeamPage() {
   const { currentRole } = useDemo();
@@ -217,12 +218,7 @@ export default function ManageTeamPage() {
               </thead>
               <tbody>
                 {loading ? (
-                  <tr>
-                    <td colSpan={2} className="text-center py-5 text-muted">
-                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                      <div className="fw-semibold">กำลังโหลดข้อมูลชุดปฏิบัติงาน...</div>
-                    </td>
-                  </tr>
+                  <TableSkeletonRows cols={2} rows={4} />
                 ) : filteredTeams.length === 0 ? (
                   <tr>
                     <td colSpan={2} className="text-center py-5 text-muted">

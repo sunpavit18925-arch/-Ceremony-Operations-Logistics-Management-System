@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
 import { API_BASE, apiFetch } from "@/services/api";
+import { TableSkeletonRows } from "@/components/ui/SkeletonLoader";
 
 export default function ManageVehiclesPage() {
   const { currentRole } = useDemo();
@@ -334,12 +335,7 @@ export default function ManageVehiclesPage() {
               </thead>
               <tbody>
                 {loading ? (
-                  <tr>
-                    <td colSpan={5} className="text-center py-5 text-muted">
-                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                      <div className="fw-semibold">กำลังโหลดข้อมูลยานพาหนะ...</div>
-                    </td>
-                  </tr>
+                  <TableSkeletonRows cols={5} rows={5} />
                 ) : filteredVehicles.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="text-center py-5 text-muted">

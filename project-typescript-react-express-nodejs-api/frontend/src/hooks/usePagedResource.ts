@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { apiRequest } from "@/services/api";
+import { apiRequest, getCachedApiResponse } from "@/services/api";
 
 export interface PaginationInfo {
   page: number;
@@ -12,11 +12,21 @@ export interface PaginationInfo {
 
 export function usePagedResource<T>(endpoint: string, role: string, search: string, enabled = true, limit = 25) {
   const [query, setQuery] = useState({ search, page: 1 });
-  const [data, setData] = useState<T[]>([]);
-  const [pagination, setPagination] = useState<PaginationInfo>({ page: 1, limit, total: 0, totalPages: 1 });
+  const paramsString = new URLSearchParams({
+    page: String(query.page),
+    limit: String(limit),
+    search: query.search,
+  }).toString();
+  const requestPath = `${endpoint}?${paramsString}`;
+  const cached = enabled ? getCachedApiResponse<T[]>(requestPath, role) : undefined;
+
+  const [data, setData] = useState<T[]>(() => (cached?.success ? cached.data ?? [] : []));
+  const [pagination, setPagination] = useState<PaginationInfo>(() =>
+    cached?.success && cached.pagination ? cached.pagination : { page: 1, limit, total: 0, totalPages: 1 }
+  );
   const [resolvedKey, setResolvedKey] = useState("");
   const queryKey = JSON.stringify([endpoint, role, query, limit]);
-  const loading = enabled && resolvedKey !== queryKey;
+  const loading = enabled && resolvedKey !== queryKey && !cached?.success;
   const [error, setError] = useState("");
   const requestId = useRef(0);
 
@@ -30,8 +40,8 @@ export function usePagedResource<T>(endpoint: string, role: string, search: stri
   const refresh = useCallback((signal?: AbortSignal) => {
     if (!enabled) return Promise.resolve();
     const id = ++requestId.current;
-    const params = new URLSearchParams({ page: String(query.page), limit: String(limit), search: query.search });
-    return apiRequest<T[]>(`${endpoint}?${params}`, { signal }, role).then(result => {
+    const silent = Boolean(getCachedApiResponse<T[]>(requestPath, role)?.success);
+    return apiRequest<T[]>(requestPath, { signal, silent }, role).then(result => {
       if (signal?.aborted || id !== requestId.current) return;
       if (result.success) {
         setData(result.data ?? []);
@@ -42,7 +52,7 @@ export function usePagedResource<T>(endpoint: string, role: string, search: stri
       }
       setResolvedKey(queryKey);
     });
-  }, [enabled, endpoint, limit, query, queryKey, role]);
+  }, [enabled, queryKey, requestPath, role]);
 
   useEffect(() => {
     const controller = new AbortController();

@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { subscribeApiLoading } from "@/services/api";
 
-const SHOW_DELAY_MS = 500;
+const SHOW_DELAY_MS = 1000;
 const COLD_START_HINT_SECONDS = 2;
 
 export default function BackendWakeupOverlay() {

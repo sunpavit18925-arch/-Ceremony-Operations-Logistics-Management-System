@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
 import { API_BASE, apiFetch } from "@/services/api";
+import { TableSkeletonRows } from "@/components/ui/SkeletonLoader";
 
 export default function SelectMissionPage() {
   const { currentRole, currentUser } = useDemo();
@@ -169,12 +170,7 @@ export default function SelectMissionPage() {
               </thead>
               <tbody>
                 {loading ? (
-                  <tr>
-                    <td colSpan={isHead ? 4 : 3} className="text-center py-5 text-muted">
-                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                      <div className="fw-semibold">กำลังโหลดข้อมูลภารกิจ...</div>
-                    </td>
-                  </tr>
+                  <TableSkeletonRows cols={isHead ? 4 : 3} rows={5} />
                 ) : filteredDocs.length === 0 ? (
                   <tr>
                     <td colSpan={isHead ? 4 : 3} className="text-center py-5">

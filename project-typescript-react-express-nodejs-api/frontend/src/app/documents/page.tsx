@@ -5,6 +5,7 @@ import { useDemo } from "@/context/DemoContext";
 import { api } from "@/services/api";
 import { usePagedResource } from "@/hooks/usePagedResource";
 import Pagination from "@/components/Pagination";
+import { TableSkeletonRows } from "@/components/ui/SkeletonLoader";
 import type { Document } from "@/types";
 
 export default function DocumentsPage() {
@@ -144,12 +145,7 @@ export default function DocumentsPage() {
               </thead>
               <tbody>
                 {loading ? (
-                  <tr>
-                    <td colSpan={7} className="text-center py-5 text-muted">
-                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                      <div className="fw-semibold">กำลังโหลดข้อมูลหนังสือ...</div>
-                    </td>
-                  </tr>
+                  <TableSkeletonRows cols={7} rows={6} />
                 ) : filteredDocs.map((doc) => (
                   <tr key={doc.id}>
                     <td>

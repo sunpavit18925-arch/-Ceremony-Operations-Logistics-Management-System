@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useDemo } from "@/context/DemoContext";
 import { api } from "@/services/api";
+import { TableSkeletonRows } from "@/components/ui/SkeletonLoader";
 
 export default function UsersPage() {
   const { currentRole, roles, showNotice } = useDemo();
@@ -128,12 +129,7 @@ export default function UsersPage() {
             </thead>
             <tbody>
               {loading ? (
-                <tr>
-                  <td colSpan={5} className="text-center py-5 text-muted">
-                    <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                    <div className="fw-semibold">กำลังโหลดข้อมูลผู้ใช้งาน...</div>
-                  </td>
-                </tr>
+                <TableSkeletonRows cols={5} rows={6} />
               ) : filteredUsers.map((u, idx) => (
                 <tr key={u.id}>
                   <td className="text-center text-muted">{idx + 1}</td>

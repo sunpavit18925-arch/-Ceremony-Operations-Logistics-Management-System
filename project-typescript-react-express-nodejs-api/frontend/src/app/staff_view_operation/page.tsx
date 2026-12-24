@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
 import { API_BASE, apiFetch } from "@/services/api";
+import { TableSkeletonRows } from "@/components/ui/SkeletonLoader";
 
 export default function StaffViewOperationPage() {
   const { currentRole, currentUser } = useDemo();
@@ -79,12 +80,7 @@ export default function StaffViewOperationPage() {
                 </thead>
                 <tbody>
                   {loading ? (
-                    <tr>
-                      <td colSpan={4} className="text-center py-5 text-muted">
-                        <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                        <div className="fw-semibold">กำลังโหลดข้อมูลงานที่ได้รับมอบหมาย...</div>
-                      </td>
-                    </tr>
+                    <TableSkeletonRows cols={4} rows={5} />
                   ) : documents.length === 0 ? (
                     <tr>
                       <td colSpan={4} className="text-center py-5 text-muted">

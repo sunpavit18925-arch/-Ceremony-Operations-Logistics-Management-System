@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
 import { API_BASE, apiFetch } from "@/services/api";
+import { TableSkeletonRows } from "@/components/ui/SkeletonLoader";
 
 export default function ManageDriversPage() {
   const { currentRole } = useDemo();
@@ -140,12 +141,7 @@ export default function ManageDriversPage() {
                 </thead>
                 <tbody>
                   {loading ? (
-                    <tr>
-                      <td colSpan={isHead ? 5 : 4} className="text-center py-5 text-muted">
-                        <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                        <div className="fw-semibold">กำลังโหลดข้อมูลพนักงานขับรถ...</div>
-                      </td>
-                    </tr>
+                    <TableSkeletonRows cols={isHead ? 5 : 4} rows={5} />
                   ) : drivers.length === 0 ? (
                     <tr>
                       <td colSpan={isHead ? 5 : 4} className="text-center text-muted py-4">

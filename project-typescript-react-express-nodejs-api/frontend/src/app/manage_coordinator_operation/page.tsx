@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
 import { API_BASE, apiFetch } from "@/services/api";
+import { ListSkeleton } from "@/components/ui/SkeletonLoader";
 
 export default function ManageCoordinatorOperationPage() {
   const { currentUser, currentRole } = useDemo();
@@ -288,10 +289,7 @@ export default function ManageCoordinatorOperationPage() {
 
                 <div style={{ minHeight: "300px" }}>
                   {loading ? (
-                    <div className="text-center py-5 text-muted">
-                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                      <div className="fw-semibold">กำลังโหลดรายชื่อผู้ประสานงาน...</div>
-                    </div>
+                    <ListSkeleton rows={4} />
                   ) : filteredCoordinators.length === 0 ? (
                     <div className="text-center py-5">
                       <i className="bi bi-people text-muted fs-1 opacity-50 mb-3 d-block"></i>

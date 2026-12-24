@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useDemo } from "@/context/DemoContext";
 import { API_BASE, apiFetch } from "@/services/api";
+import { ListSkeleton } from "@/components/ui/SkeletonLoader";
 
 function ManageVehicleContent() {
   const searchParams = useSearchParams();
@@ -97,9 +98,8 @@ function ManageVehicleContent() {
 
   if (loading) {
     return (
-      <div className="container py-5 text-center text-muted">
-        <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-        <div className="fw-semibold">กำลังโหลดข้อมูลภารกิจและยานพาหนะ...</div>
+      <div className="container py-5">
+        <ListSkeleton rows={4} />
       </div>
     );
   }

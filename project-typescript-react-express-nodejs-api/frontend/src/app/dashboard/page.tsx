@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
 import { api } from "@/services/api";
+import { TableSkeletonRows } from "@/components/ui/SkeletonLoader";
 
 export default function DashboardPage() {
   const { currentRole } = useDemo();
@@ -116,12 +117,7 @@ export default function DashboardPage() {
               </thead>
               <tbody>
                 {loading ? (
-                  <tr>
-                    <td colSpan={5} className="text-center py-5 text-muted">
-                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                      <div className="fw-semibold">กำลังโหลดข้อมูลแดชบอร์ด...</div>
-                    </td>
-                  </tr>
+                  <TableSkeletonRows cols={5} rows={5} />
                 ) : stats?.recentLogs && stats.recentLogs.map((log, idx) => (
                   <tr key={log.id}>
                     <td className="text-center text-muted">{idx + 1}</td>

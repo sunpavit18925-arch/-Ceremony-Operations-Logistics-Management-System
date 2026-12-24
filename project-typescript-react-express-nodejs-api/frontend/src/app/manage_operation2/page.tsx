@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useDemo } from "@/context/DemoContext";
 import { API_BASE, apiFetch } from "@/services/api";
+import { TableSkeletonRows } from "@/components/ui/SkeletonLoader";
 
 export default function ManageOperation2Page() {
   const { currentRole, currentUser } = useDemo();
@@ -298,12 +299,7 @@ export default function ManageOperation2Page() {
               </thead>
               <tbody>
                 {loading ? (
-                  <tr>
-                    <td colSpan={7} className="text-center py-5 text-muted">
-                      <div className="spinner-border text-primary mb-3" role="status" aria-hidden="true"></div>
-                      <div className="fw-semibold">กำลังโหลดข้อมูลภารกิจ...</div>
-                    </td>
-                  </tr>
+                  <TableSkeletonRows cols={7} rows={6} />
                 ) : filteredDocs.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="text-center py-5 text-muted">
