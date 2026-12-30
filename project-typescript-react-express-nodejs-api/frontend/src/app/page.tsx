@@ -3,13 +3,28 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useDemo } from "@/context/DemoContext";
+import { RoleType } from "@/types";
 import SystemBrand, { ComsLogo } from "@/components/branding/SystemBrand";
 
 function LoginContent() {
   const searchParams = useSearchParams();
+  const { loginAsRole } = useDemo();
   const loggedOut = searchParams.get("logged_out") === "1";
 
-  const roleHref = (roleId: string) => `/welcome?role=${encodeURIComponent(roleId)}`;
+  const roleRouteMap: Record<string, string> = {
+    super_admin: "/home_admin",
+    admin: "/home_admin",
+    head_operation: "/home_head_operation",
+    coordinator_operation: "/home_operation",
+    staff_operation: "/staff_view_operation",
+    head_vehicle: "/home_head_vehicle",
+    staff_vehicle: "/home_vehicle",
+    pending: "/welcome",
+  };
+
+  const roleHref = (roleId: string) =>
+    `${roleRouteMap[roleId] || "/welcome"}?role=${encodeURIComponent(roleId)}`;
 
   return (
     <div
@@ -73,6 +88,7 @@ function LoginContent() {
           <div className="d-flex flex-wrap gap-1">
             <Link
               href={roleHref("super_admin")}
+              onClick={() => loginAsRole("super_admin" as RoleType)}
               className="btn btn-outline-danger role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
@@ -81,6 +97,7 @@ function LoginContent() {
 
             <Link
               href={roleHref("admin")}
+              onClick={() => loginAsRole("admin" as RoleType)}
               className="btn btn-outline-dark role-btn role-btn-admin"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
@@ -89,6 +106,7 @@ function LoginContent() {
 
             <Link
               href={roleHref("head_operation")}
+              onClick={() => loginAsRole("head_operation" as RoleType)}
               className="btn btn-outline-warning role-btn text-dark"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
@@ -97,6 +115,7 @@ function LoginContent() {
 
             <Link
               href={roleHref("coordinator_operation")}
+              onClick={() => loginAsRole("coordinator_operation" as RoleType)}
               className="btn btn-outline-info role-btn text-dark"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
@@ -105,6 +124,7 @@ function LoginContent() {
 
             <Link
               href={roleHref("staff_operation")}
+              onClick={() => loginAsRole("staff_operation" as RoleType)}
               className="btn btn-outline-primary role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
@@ -113,6 +133,7 @@ function LoginContent() {
 
             <Link
               href={roleHref("head_vehicle")}
+              onClick={() => loginAsRole("head_vehicle" as RoleType)}
               className="btn btn-outline-success role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
@@ -121,6 +142,7 @@ function LoginContent() {
 
             <Link
               href={roleHref("staff_vehicle")}
+              onClick={() => loginAsRole("staff_vehicle" as RoleType)}
               className="btn btn-outline-secondary role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
@@ -129,6 +151,7 @@ function LoginContent() {
 
             <Link
               href={roleHref("pending")}
+              onClick={() => loginAsRole("pending" as RoleType)}
               className="btn btn-outline-light text-muted border role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
