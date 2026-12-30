@@ -2,8 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useDemo } from "@/context/DemoContext";
 import { RoleType } from "@/types";
 
 interface RoleGuide {
@@ -129,13 +127,8 @@ const ROLE_GUIDES: RoleGuide[] = [
 ];
 
 export default function WorkflowPage() {
-  const router = useRouter();
-  const { loginAsRole } = useDemo();
-
-  const handleTryRole = (roleId: RoleType, targetPath: string) => {
-    loginAsRole(roleId);
-    router.push(targetPath);
-  };
+  const rolePageHref = (roleId: RoleType, targetPath: string) =>
+    `${targetPath}?role=${encodeURIComponent(roleId)}`;
 
   return (
     <div className="content-wrapper" style={{ backgroundColor: "var(--app-page-bg)", minHeight: "100vh" }}>
@@ -269,13 +262,15 @@ export default function WorkflowPage() {
                         {item.desc}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      className={`btn btn-sm rounded-pill ${item.btnClass}`}
-                      onClick={() => handleTryRole(item.roleId, item.path)}
+                    <a
+                      href={rolePageHref(item.roleId, item.path)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`btn btn-sm rounded-pill d-inline-flex align-items-center justify-content-center gap-1 ${item.btnClass}`}
                     >
-                      {item.btnLabel}
-                    </button>
+                      <span>{item.btnLabel}</span>
+                      <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
+                    </a>
                   </div>
                 </div>
                 {idx < arr.length - 1 && (
@@ -303,19 +298,19 @@ export default function WorkflowPage() {
           </h5>
           <ol className="mb-0 small" style={{ color: "var(--app-text)", lineHeight: 1.8 }}>
             <li>
-              เข้า <strong>Admin</strong> → ไปที่ <code>/admin2</code> ลองกด <strong>เพิ่ม</strong> หนังสือราชการใหม่ 1 รายการ
+              เข้า <strong>Admin</strong> → ลองกด <strong>เพิ่ม</strong> หนังสือราชการใหม่ 1 รายการ
             </li>
             <li>
-              สลับเป็น <strong>หน.ปฏิบัติการ</strong> → ไปที่ <code>/manage_operation2</code> มอบหมายผู้ประสานงานและจัดชุดปฏิบัติงาน
+              สลับเป็น <strong>หน.ปฏิบัติการ</strong> → มอบหมายผู้ประสานงานและจัดชุดปฏิบัติงาน
             </li>
             <li>
-              สลับเป็น <strong>ผู้ประสานงาน</strong> → ไปที่ <code>/staff_view_operation2</code> กดยืนยันรับทราบงาน บันทึกประชุม หรือเบิกอุปกรณ์
+              สลับเป็น <strong>ผู้ประสานงาน</strong> → กดยืนยันรับทราบงาน บันทึกประชุม หรือเบิกอุปกรณ์
             </li>
             <li>
-              สลับเป็น <strong>หน.ยานยนต์</strong> → ไปที่ <code>/select_mission</code> เลือกภารกิจเพื่อจัดสรรรถราชการและพนักงานขับรถ
+              สลับเป็น <strong>หน.ยานยนต์</strong> → เลือกภารกิจเพื่อจัดสรรรถราชการและพนักงานขับรถ
             </li>
             <li>
-              สลับเป็น <strong>Super Admin</strong> → ไปที่ <code>/view_system_logs</code> เพื่อตรวจสอบ Audit Trail ของทุกขั้นตอนที่ผ่านมา
+              สลับเป็น <strong>Super Admin</strong> → เพื่อตรวจสอบ Audit Trail ของทุกขั้นตอนที่ผ่านมา
             </li>
           </ol>
           <div className="mt-3 small" style={{ color: "var(--app-muted)" }}>
@@ -344,13 +339,15 @@ export default function WorkflowPage() {
                         {role.english}
                       </span>
                     </div>
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap"
-                      onClick={() => handleTryRole(role.id, role.targetPath)}
+                    <a
+                      href={rolePageHref(role.id, role.targetPath)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap d-inline-flex align-items-center gap-1"
                     >
-                      ทดลอง Role นี้
-                    </button>
+                      <span>ทดลอง Role นี้</span>
+                      <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
+                    </a>
                   </div>
                   <h6 className="fw-bold mb-1" style={{ color: "var(--app-heading)" }}>
                     {role.title}

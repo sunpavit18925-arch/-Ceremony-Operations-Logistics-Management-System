@@ -169,10 +169,19 @@ function getSession(): DemoSession {
     let user = DEFAULT_USERS[0];
     let role = user.role;
     try {
-      const saved = sessionStorage.getItem("pabpla_demo_user");
-      if (saved) {
-        user = JSON.parse(saved) as User;
-        role = (sessionStorage.getItem("pabpla_demo_role") as RoleType) || user.role;
+      const roleFromUrl = new URLSearchParams(window.location.search).get("role") as RoleType | null;
+      const urlUser = roleFromUrl ? DEFAULT_USERS.find((u) => u.role === roleFromUrl) : undefined;
+      if (urlUser) {
+        user = urlUser;
+        role = urlUser.role;
+        sessionStorage.setItem("pabpla_demo_user", JSON.stringify(user));
+        sessionStorage.setItem("pabpla_demo_role", role);
+      } else {
+        const saved = sessionStorage.getItem("pabpla_demo_user");
+        if (saved) {
+          user = JSON.parse(saved) as User;
+          role = (sessionStorage.getItem("pabpla_demo_role") as RoleType) || user.role;
+        }
       }
     } catch {
       // Use the default demo account when browser storage is unavailable.
