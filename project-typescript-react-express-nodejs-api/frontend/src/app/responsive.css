@@ -50,7 +50,18 @@ img, video, canvas {
     overflow-wrap: anywhere;
 }
 
-@media (min-width: 1400px) {
+@media (min-width: 1200px) {
+    .custom-navbar .navbar-brand {
+        white-space: nowrap;
+        overflow-wrap: normal;
+        flex-shrink: 0;
+    }
+
+    .custom-navbar .navbar-nav .nav-link {
+        white-space: nowrap;
+        overflow-wrap: normal;
+    }
+
     .custom-navbar > .container-fluid {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
@@ -58,7 +69,7 @@ img, video, canvas {
     }
 
     .custom-navbar .navbar-nav {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         justify-content: center;
     }
 
@@ -70,7 +81,7 @@ img, video, canvas {
         padding-inline: 0.65rem !important;
     }
 
-    .custom-navbar .ms-xxl-auto {
+    .custom-navbar .ms-xl-auto {
         flex-shrink: 0;
     }
 
@@ -79,7 +90,7 @@ img, video, canvas {
     }
 }
 
-@media (max-width: 1399.98px) {
+@media (max-width: 1199.98px) {
     .custom-navbar {
         padding-inline: 0.5rem;
     }

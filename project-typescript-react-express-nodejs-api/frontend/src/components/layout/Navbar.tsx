@@ -80,7 +80,7 @@ export default function Navbar() {
   const currentRoleBadge = roleBadgeMap[user_role];
 
   const renderZoneSwitcher = (mobile: boolean) => (
-    <div className={`dropdown position-relative ${mobile ? "d-lg-none my-3" : "d-none d-lg-block"}`}>
+    <div className={`dropdown position-relative ${mobile ? "d-xl-none my-3" : "d-none d-xl-block"}`}>
       <button
         className="btn btn-sm btn-outline-warning dropdown-toggle d-flex align-items-center"
         type="button"
@@ -130,7 +130,7 @@ export default function Navbar() {
   );
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark custom-navbar"
+    <nav className="navbar navbar-expand-xl navbar-dark custom-navbar"
       onKeyDown={(event) => { if (event.key === "Escape") { setMobileMenuOpen(false); setDropdownOpen(false); } }}
       onClick={(event) => { if ((event.target as HTMLElement).closest("a")) { setMobileMenuOpen(false); setDropdownOpen(false); } }}
     >
@@ -162,7 +162,7 @@ export default function Navbar() {
 
         <div id="primary-navigation" className={`collapse navbar-collapse ${mobileMenuOpen ? "show" : ""} justify-content-between`}>
           {isSuperAdmin && renderZoneSwitcher(true)}
-          <ul className={`navbar-nav ${activeRole === 'admin' ? 'navbar-nav-admin' : 'mx-auto'} mb-2 mb-lg-0`}>
+          <ul className={`navbar-nav ${activeRole === 'admin' ? 'navbar-nav-admin' : 'mx-auto'} mb-2 mb-xl-0`}>
             {activeRole === 'admin' && (
               <>
                 <li className="nav-item mx-1">
@@ -197,18 +197,18 @@ export default function Navbar() {
                 </li>
                 <li className="nav-item mx-1">
                   <Link className={`nav-link ${pathname.includes('manage_coordinator') ? 'active' : ''}`} href="/manage_coordinator_operation">
-                    <i className="bi bi-shield-lock-fill me-1"></i> กำหนดสิทธิ์ผู้ประสานงาน
+                    <i className="bi bi-shield-lock-fill me-1"></i> สิทธิ์ผู้ประสานงาน
                   </Link>
               
                 </li>
                 <li className="nav-item mx-1">
                   <Link className={`nav-link ${pathname.includes('manage_operation2') ? 'active' : ''}`} href="/manage_operation2">
-                    <i className="bi bi-person-badge me-1"></i> มอบหมายงานและอุปกรณ์
+                    <i className="bi bi-person-badge me-1"></i> มอบหมายงาน
                   </Link>
                 </li>
                 <li className="nav-item mx-1">
                   <Link className={`nav-link ${pathname.includes('manage_team') ? 'active' : ''}`} href="/manage_team">
-                    <i className="bi bi-people me-1"></i> จัดชุดปฏิบัติงาน
+                    <i className="bi bi-people me-1"></i> จัดชุดงาน
                   </Link>
                 </li>
                 <li className="nav-item mx-1">
@@ -285,8 +285,8 @@ export default function Navbar() {
             )}
           </ul>
 
-          <div className="d-flex align-items-center gap-2 ms-lg-auto mt-3 mt-lg-0">
-            <div className="text-white text-end me-2 d-none d-xl-block">
+          <div className="d-flex align-items-center gap-2 ms-xl-auto mt-3 mt-xl-0 flex-shrink-0">
+            <div className="text-white text-end me-2 d-none d-xxl-block">
               <div className="fw-semibold small text-nowrap" style={{ lineHeight: 1.2 }}>
                 {displayName}
               </div>
