@@ -1,6 +1,7 @@
 "use client";
 
 import React, { Suspense } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import SystemBrand, { ComsLogo } from "@/components/branding/SystemBrand";
 
@@ -66,89 +67,73 @@ function LoginContent() {
             </small>
           </div>
           <p className="text-muted small mb-3" style={{ fontSize: "0.8rem" }}>
-            สามารถเลือกทดสอบสิทธิ์ของแต่ละบทบาทได้ทันที (แต่ละบทบาทจะเปิดในแท็บใหม่แยกกัน)
+            สามารถเลือกทดสอบสิทธิ์ของแต่ละบทบาทได้ทันที (สลับบทบาทได้ทุกเมื่อจากแถบเมนูด้านบน)
           </p>
 
           <div className="d-flex flex-wrap gap-1">
-            <a
+            <Link
               href={roleHref("super_admin")}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn btn-outline-danger role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-shield-shaded me-1"></i> Super Admin
-            </a>
+            </Link>
 
-            <a
+            <Link
               href={roleHref("admin")}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn btn-outline-dark role-btn role-btn-admin"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-person-fill-gear me-1"></i> Admin
-            </a>
+            </Link>
 
-            <a
+            <Link
               href={roleHref("head_operation")}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn btn-outline-warning role-btn text-dark"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-person-badge-fill me-1"></i> หน.ปฏิบัติการ
-            </a>
+            </Link>
 
-            <a
+            <Link
               href={roleHref("coordinator_operation")}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn btn-outline-info role-btn text-dark"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-clipboard-check-fill me-1"></i> ผู้ประสานงาน
-            </a>
+            </Link>
 
-            <a
+            <Link
               href={roleHref("staff_operation")}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn btn-outline-primary role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-person-workspace me-1"></i> จนท.ปฏิบัติการ
-            </a>
+            </Link>
 
-            <a
+            <Link
               href={roleHref("head_vehicle")}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn btn-outline-success role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-truck-front-fill me-1"></i> หน.ยานยนต์
-            </a>
+            </Link>
 
-            <a
+            <Link
               href={roleHref("staff_vehicle")}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn btn-outline-secondary role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-car-front-fill me-1"></i> จนท.ยานยนต์
-            </a>
+            </Link>
 
-            <a
+            <Link
               href={roleHref("pending")}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn btn-outline-light text-muted border role-btn"
               style={{ fontSize: "0.8rem", padding: "6px 10px", borderRadius: "8px", marginBottom: "6px" }}
             >
               <i className="bi bi-hourglass-split me-1"></i> รออนุมัติ
-            </a>
+            </Link>
           </div>
 
           {/* <hr className="my-2 border-secondary-subtle" />

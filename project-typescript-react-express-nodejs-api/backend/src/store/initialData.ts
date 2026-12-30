@@ -28,19 +28,19 @@ export const initialRoles: Role[] = [
   {
     id: "head_operation",
     name: "หัวหน้าฝ่ายปฏิบัติการ (Head of Operations)",
-    department: "Ceremony Operations & Production Division",
+    department: "ฝ่ายปฏิบัติการและพิธีการ",
     description: "อนุมัติภารกิจ แต่งตั้งผู้ประสานงานและทีมงานลงพื้นที่ จัดชุดปฏิบัติงานส่วนกลาง และบันทึกยืมอุปกรณ์"
   },
   {
     id: "coordinator_operation",
     name: "ผู้ประสานงานฝ่ายปฏิบัติการ (Field Coordinator)",
-    department: "Ceremony Operations & Production Division",
+    department: "ฝ่ายปฏิบัติการและพิธีการ",
     description: "รับทราบภารกิจ ประสานงานหน่วยงานเจ้าภาพ สำรวจพื้นที่ และบันทึกรายงานการประชุม/ผังพิธีการ"
   },
   {
     id: "staff_operation",
     name: "เจ้าหน้าที่ฝ่ายปฏิบัติการ (Operations Staff)",
-    department: "Ceremony Operations & Production Division",
+    department: "ฝ่ายปฏิบัติการและพิธีการ",
     description: "รับทราบงานที่ได้รับมอบหมาย ดูรายละเอียดแผนงาน และพิมพ์บันทึกข้อความสรุปผล"
   },
   {
@@ -110,7 +110,7 @@ export const initialUsers: User[] = [
     lname: "นำปฏิบัติ",
     name: "วิโรจน์ นำปฏิบัติ",
     departCode: "DPT-003",
-    department: "Ceremony Operations & Production Division",
+    department: "ฝ่ายปฏิบัติการและพิธีการ",
     email: "wiroj.h@demo.gov.th",
     phone: "081-333-4444",
     cid: "1100100000003",
@@ -124,7 +124,7 @@ export const initialUsers: User[] = [
     lname: "ประสานมิตร",
     name: "ณัฐพงษ์ ประสานมิตร",
     departCode: "DPT-003",
-    department: "Ceremony Operations & Production Division",
+    department: "ฝ่ายปฏิบัติการและพิธีการ",
     email: "nattapong.c@demo.gov.th",
     phone: "081-444-5555",
     cid: "1100100000004",
@@ -138,7 +138,7 @@ export const initialUsers: User[] = [
     lname: "พร้อมลงพื้นที่",
     name: "กิตติ พร้อมลงพื้นที่",
     departCode: "DPT-003",
-    department: "Ceremony Operations & Production Division",
+    department: "ฝ่ายปฏิบัติการและพิธีการ",
     email: "kitti.s@demo.gov.th",
     phone: "081-555-6666",
     cid: "1100100000005",
@@ -192,9 +192,9 @@ export const initialUsers: User[] = [
 export const initialDocuments: Document[] = [
   {
     id: 1,
-    fiscalYear: "2567",
+    fiscalYear: "2569",
     docNumber: "มท 0701/101",
-    sourceDocNumber: "ว 123/2567",
+    sourceDocNumber: "ว 123/2569",
     docName: "โครงการจัดเตรียมพลับพลาพิธีเปิดอาคารศูนย์ราชการกระทรวงมหาดไทย",
     description: "ภารกิจสนับสนุนจัดตั้งพลับพลาพิธีการ ระบบเครื่องเสียง และควบคุมยานพาหนะรับส่งผู้แทนหน่วยงาน",
     jobType: "พิธีการ",
@@ -220,9 +220,9 @@ export const initialDocuments: Document[] = [
   },
   {
     id: 2,
-    fiscalYear: "2567",
+    fiscalYear: "2569",
     docNumber: "มท 0701/102",
-    sourceDocNumber: "ว 145/2567",
+    sourceDocNumber: "ว 145/2569",
     docName: "พิธีวางศิลาฤกษ์โครงการเขื่อนป้องกันตลิ่งริมแม่น้ำเจ้าพระยา",
     description: "จัดเตรียมสถานที่ อุปกรณ์เครื่องเสียง และจัดชุดปฏิบัติการพร้อมรถบรรทุกขนส่งอุปกรณ์",
     jobType: "วางศิลาฤกษ์",
@@ -247,9 +247,9 @@ export const initialDocuments: Document[] = [
   },
   {
     id: 3,
-    fiscalYear: "2567",
+    fiscalYear: "2569",
     docNumber: "มท 0701/103",
-    sourceDocNumber: "ว 188/2567",
+    sourceDocNumber: "ว 188/2569",
     docName: "การประชุมรับฟังความคิดเห็นของประชาชนด้านการวางผังเมืองรวมจังหวัดชลบุรี",
     description: "ประสานงานห้องประชุม บันทึกรายงานการประชุม และสนับสนุนการลงพื้นที่สำรวจข้อมูลภาคสนาม",
     jobType: "ประชุมรับฟังความคิดเห็น",
@@ -274,9 +274,9 @@ export const initialDocuments: Document[] = [
   },
   {
     id: 4,
-    fiscalYear: "2567",
+    fiscalYear: "2569",
     docNumber: "มท 0701/104",
-    sourceDocNumber: "ว 210/2567",
+    sourceDocNumber: "ว 210/2569",
     docName: "พิธีเปิดสะพานมิตรภาพข้ามแม่น้ำแม่กลองเฉลิมพระเกียรติ",
     description: "จัดเตรียมพลับพลาพิธี แท่นประดิษฐานพระบรมฉายาลักษณ์ และระบบเครื่องเสียงสำหรับประธานในพิธี",
     jobType: "พิธีการ",

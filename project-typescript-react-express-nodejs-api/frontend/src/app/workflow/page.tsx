@@ -266,7 +266,7 @@ export default function WorkflowPage() {
                       href={rolePageHref(item.roleId, item.path)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`btn btn-sm rounded-pill d-inline-flex align-items-center justify-content-center gap-1 ${item.btnClass}`}
+                      className={`btn btn-sm rounded-pill d-inline-flex align-items-center justify-content-center gap-1 text-nowrap flex-shrink-0 px-3 ${item.btnClass}`}
                     >
                       <span>{item.btnLabel}</span>
                       <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>

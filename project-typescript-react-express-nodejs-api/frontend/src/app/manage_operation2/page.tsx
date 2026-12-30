@@ -73,6 +73,17 @@ export default function ManageOperation2Page() {
   // Coordinators available
   const coordinatorList = users.filter(u => u.role === "coordinator_operation");
 
+  const formatDateTh = (dateStr?: string) => {
+    if (!dateStr) return "-";
+    const parts = dateStr.split("T")[0].split("-");
+    if (parts.length === 3) {
+      const y = Number(parts[0]);
+      const beYear = Number.isFinite(y) && y < 2400 ? y + 543 : parts[0];
+      return `${parts[2]}/${parts[1]}/${beYear}`;
+    }
+    return dateStr;
+  };
+
   // Filtering
   const filteredDocs = documents.filter(doc => {
     if (searchText) {
@@ -288,13 +299,13 @@ export default function ManageOperation2Page() {
             <table className="table table-custom table-hover align-middle mb-0">
               <thead>
                 <tr>
-                  <th style={{ width: "12%" }}>รหัส / เลขที่</th>
-                  <th style={{ width: "24%" }}>ชื่องาน / สถานที่</th>
-                  <th style={{ width: "12%" }}>ประเภท</th>
-                  <th style={{ width: "14%" }}>วันที่ปฏิบัติงาน</th>
-                  <th style={{ width: "14%" }}>ผู้ประสานงาน</th>
-                  <th style={{ width: "12%" }}>จัดชุดปฏิบัติการ</th>
-                  <th style={{ width: "12%" }} className="text-center">จัดการ</th>
+                  <th className="text-nowrap" style={{ width: "12%" }}>รหัส / เลขที่</th>
+                  <th className="text-nowrap" style={{ width: "22%" }}>ชื่องาน / สถานที่</th>
+                  <th className="text-nowrap" style={{ width: "12%" }}>ประเภท</th>
+                  <th className="text-nowrap" style={{ width: "13%" }}>วันที่ปฏิบัติงาน</th>
+                  <th className="text-nowrap" style={{ width: "14%" }}>ผู้ประสานงาน</th>
+                  <th className="text-nowrap" style={{ width: "13%" }}>จัดชุดปฏิบัติการ</th>
+                  <th className="text-center text-nowrap" style={{ width: "14%", minWidth: "150px" }}>จัดการ</th>
                 </tr>
               </thead>
               <tbody>
@@ -323,9 +334,9 @@ export default function ManageOperation2Page() {
                           {doc.jobType}
                         </span>
                       </td>
-                      <td className="small text-muted">
-                        <div><i className="bi bi-calendar3 me-1"></i>{doc.startDate}</div>
-                        <div>ถึง {doc.endDate}</div>
+                      <td className="small text-muted text-nowrap">
+                        <div><i className="bi bi-calendar3 me-1"></i>{formatDateTh(doc.startDate)}</div>
+                        <div>ถึง {formatDateTh(doc.endDate)}</div>
                       </td>
                       <td>
                         {doc.assignedToId ? (
@@ -397,11 +408,11 @@ export default function ManageOperation2Page() {
                         )}
                       </td>
                       <td className="text-center">
-                        <div className="d-flex justify-content-center gap-1">
+                        <div className="d-flex justify-content-center align-items-center flex-nowrap gap-1">
                           <button
                             type="button"
                             onClick={() => { setActiveDoc(doc); setShowEquipModal(true); }}
-                            className="btn btn-sm btn-outline-secondary rounded-pill px-2"
+                            className="btn btn-sm btn-outline-secondary rounded-pill px-2 text-nowrap flex-shrink-0"
                             title="ยืม/คืนอุปกรณ์"
                             style={{ fontSize: "0.75rem" }}
                           >
@@ -410,9 +421,9 @@ export default function ManageOperation2Page() {
                           <button
                             type="button"
                             onClick={() => { setActiveDoc(doc); setShowDetailModal(true); }}
-                            className="btn btn-sm btn-outline-info rounded-pill px-2"
+                            className="btn btn-sm btn-outline-info rounded-pill d-inline-flex align-items-center justify-content-center flex-shrink-0"
                             title="ดูรายละเอียด"
-                            style={{ fontSize: "0.75rem" }}
+                            style={{ fontSize: "0.75rem", width: "32px", height: "30px", padding: 0 }}
                           >
                             <i className="bi bi-eye"></i>
                           </button>

@@ -52,9 +52,9 @@ export default function HomeVehiclePage() {
               <div className="role-icon">
                 <i className="bi bi-car-front" style={{ color: "#10b981" }}></i>
               </div>
-              <h3 className="role-title">การบริหารจัดการรถ</h3>
+              <h3 className="role-title">จัดสรรรถเข้าภารกิจ</h3>
               <p style={{ fontSize: "0.85rem", color: "var(--app-muted)", marginTop: "0.5rem", marginBottom: 0 }}>
-                จัดรถ (ทีม) จัดคนขับรถ และระบุประเภทรถให้เหมาะสม
+                เลือกภารกิจ จัดรถราชการ พนักงานขับรถ และระบุประเภทรถให้เหมาะสม
               </p>
             </Link>
           </div>
@@ -64,9 +64,9 @@ export default function HomeVehiclePage() {
               <div className="role-icon">
                 <i className="bi bi-truck" style={{ color: "#10b981" }}></i>
               </div>
-              <h3 className="role-title">จัดการรถ</h3>
+              <h3 className="role-title">ฐานข้อมูลยานพาหนะ</h3>
               <p style={{ fontSize: "0.85rem", color: "var(--app-muted)", marginTop: "0.5rem", marginBottom: 0 }}>
-                จัดการข้อมูลยานพาหนะ
+                เพิ่ม แก้ไข ลบ ทะเบียนรถและประเภทรถในกองยานพาหนะ
               </p>
             </Link>
           </div>

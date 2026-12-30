@@ -244,7 +244,9 @@ export default function Admin2Page() {
     try {
       const parts = dateStr.split("T")[0].split("-");
       if (parts.length === 3) {
-        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        const yearNum = Number(parts[0]);
+        const buddhistYear = Number.isFinite(yearNum) && yearNum < 2400 ? yearNum + 543 : parts[0];
+        return `${parts[2]}/${parts[1]}/${buddhistYear}`;
       }
       return dateStr;
     } catch {
@@ -405,11 +407,11 @@ export default function Admin2Page() {
                   <table className="table table-hover table-custom mb-0 align-middle" style={{ tableLayout: "fixed", width: "100%", minWidth: "900px" }}>
                     <thead className="table-light">
                       <tr>
-                        <th className="ps-4" style={{ width: "15%", minWidth: "140px" }}>เลขรับ / วันที่</th>
-                        <th style={{ width: "20%", minWidth: "180px" }}>หนังสือต้นทาง</th>
-                        <th style={{ width: "15%", minWidth: "140px" }}>ประเภทงาน</th>
-                        <th style={{ width: "35%", minWidth: "300px" }}>ชื่องาน / รายละเอียด</th>
-                        <th className="text-center pe-4" style={{ width: "15%", minWidth: "120px" }}>จัดการ</th>
+                        <th className="ps-4 text-nowrap" style={{ width: "14%", minWidth: "140px" }}>เลขรับ / วันที่</th>
+                        <th className="text-nowrap" style={{ width: "18%", minWidth: "180px" }}>หนังสือต้นทาง</th>
+                        <th className="text-nowrap" style={{ width: "20%", minWidth: "190px" }}>ประเภทงาน</th>
+                        <th className="text-nowrap" style={{ width: "33%", minWidth: "280px" }}>ชื่องาน / รายละเอียด</th>
+                        <th className="text-center pe-4 text-nowrap" style={{ width: "15%", minWidth: "135px" }}>จัดการ</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -461,8 +463,8 @@ export default function Admin2Page() {
                                 </div>
                               </td>
 
-                              <td style={{ wordBreak: "break-all" }}>
-                                <span className={`badge badge-custom ${getBadgeClass(doc.jobType)}`} style={{ whiteSpace: "normal", textAlign: "left", borderRadius: "2rem", padding: "0.5em 1em" }}>
+                              <td>
+                                <span className={`badge badge-custom text-nowrap ${getBadgeClass(doc.jobType)}`} style={{ whiteSpace: "nowrap", textAlign: "left", borderRadius: "2rem", padding: "0.5em 0.9em" }}>
                                   {doc.jobType || "-"}
                                 </span>
                               </td>

@@ -67,8 +67,20 @@ export default function Navbar() {
 
   const displayName = currentUser ? `${currentUser.fname || ''} ${currentUser.lname || ''}`.trim() : "";
 
+  const roleBadgeMap: Record<string, { label: string; className: string }> = {
+    super_admin: { label: "SUPER ADMIN", className: "bg-danger text-white" },
+    admin: { label: "ADMIN", className: "bg-dark text-white border border-light border-opacity-25" },
+    head_operation: { label: "หน.ปฏิบัติการ", className: "bg-warning text-dark" },
+    coordinator_operation: { label: "ผู้ประสานงาน", className: "bg-info text-dark" },
+    staff_operation: { label: "จนท.ปฏิบัติการ", className: "bg-primary text-white" },
+    head_vehicle: { label: "หน.ยานยนต์", className: "bg-success text-white" },
+    staff_vehicle: { label: "จนท.ยานยนต์", className: "bg-secondary text-white" },
+    pending: { label: "รออนุมัติ", className: "bg-light text-dark" },
+  };
+  const currentRoleBadge = roleBadgeMap[user_role];
+
   const renderZoneSwitcher = (mobile: boolean) => (
-    <div className={`dropdown position-relative ${mobile ? "d-xxl-none my-3" : "d-none d-xxl-block"}`}>
+    <div className={`dropdown position-relative ${mobile ? "d-lg-none my-3" : "d-none d-lg-block"}`}>
       <button
         className="btn btn-sm btn-outline-warning dropdown-toggle d-flex align-items-center"
         type="button"
@@ -118,18 +130,18 @@ export default function Navbar() {
   );
 
   return (
-    <nav className="navbar navbar-expand-xxl navbar-dark custom-navbar"
+    <nav className="navbar navbar-expand-lg navbar-dark custom-navbar"
       onKeyDown={(event) => { if (event.key === "Escape") { setMobileMenuOpen(false); setDropdownOpen(false); } }}
       onClick={(event) => { if ((event.target as HTMLElement).closest("a")) { setMobileMenuOpen(false); setDropdownOpen(false); } }}
     >
       <div className="container-fluid px-3">
         <div className="d-flex align-items-center">
-          <Link className="navbar-brand fw-semibold d-flex align-items-center me-2 me-xl-3" href="/welcome">
+          <Link className="navbar-brand fw-semibold d-flex align-items-center me-2 me-xl-3 text-nowrap" href="/welcome">
             <ComsLogo size={36} className="me-2" decorative />
             COMS Portal
-            {isSuperAdmin && (
-              <span className="badge bg-danger ms-2" style={{ fontSize: "0.65rem" }}>
-                SUPER ADMIN
+            {currentRoleBadge && (
+              <span className={`badge ms-2 text-nowrap ${currentRoleBadge.className}`} style={{ fontSize: "0.65rem" }}>
+                {currentRoleBadge.label}
               </span>
             )}
           </Link>
@@ -150,7 +162,7 @@ export default function Navbar() {
 
         <div id="primary-navigation" className={`collapse navbar-collapse ${mobileMenuOpen ? "show" : ""} justify-content-between`}>
           {isSuperAdmin && renderZoneSwitcher(true)}
-          <ul className={`navbar-nav ${activeRole === 'admin' ? 'navbar-nav-admin' : 'mx-auto'} mb-2 mb-xxl-0`}>
+          <ul className={`navbar-nav ${activeRole === 'admin' ? 'navbar-nav-admin' : 'mx-auto'} mb-2 mb-lg-0`}>
             {activeRole === 'admin' && (
               <>
                 <li className="nav-item mx-1">
@@ -164,8 +176,13 @@ export default function Navbar() {
                   </Link>
                 </li>
                 <li className="nav-item mx-1">
-                  <Link className={`nav-link ${pathname === '/admin2' ? 'active' : ''}`} href="/admin2">
+                  <Link className={`nav-link text-nowrap ${pathname === '/admin2' ? 'active' : ''}`} href="/admin2">
                     <i className="bi bi-file-earmark-arrow-down me-1"></i> รับหนังสือ
+                  </Link>
+                </li>
+                <li className="nav-item mx-1">
+                  <Link className={`nav-link text-nowrap ${pathname.includes('view_system_logs') ? 'active' : ''}`} href="/view_system_logs">
+                    <i className="bi bi-clock-history me-1"></i> ประวัติระบบ
                   </Link>
                 </li>
               </>
@@ -268,18 +285,26 @@ export default function Navbar() {
             )}
           </ul>
 
-          <div className="d-flex align-items-center ms-xxl-auto mt-3 mt-xxl-0">
-            <div className="text-white text-end me-3 d-none d-xxl-block">
-              <div className="fw-semibold small" style={{ lineHeight: 1.2 }}>
+          <div className="d-flex align-items-center gap-2 ms-lg-auto mt-3 mt-lg-0">
+            <div className="text-white text-end me-2 d-none d-xl-block">
+              <div className="fw-semibold small text-nowrap" style={{ lineHeight: 1.2 }}>
                 {displayName}
               </div>
-              <small className="text-white-50" style={{ fontSize: "0.75rem" }}>
+              <small className="text-white-50 text-nowrap" style={{ fontSize: "0.75rem" }}>
                 ({roleNameMap[user_role] || user_role})
               </small>
             </div>
+            <Link
+              href="/"
+              className="btn btn-outline-light btn-sm d-flex align-items-center text-nowrap"
+              style={{ borderRadius: "8px" }}
+              title="กลับหน้าเลือก Role"
+            >
+              <i className="bi bi-arrow-left-right me-1"></i> สลับ Role
+            </Link>
             <button
               onClick={handleLogout}
-              className="btn btn-outline-danger btn-sm text-white border-danger d-flex align-items-center"
+              className="btn btn-outline-danger btn-sm text-white border-danger d-flex align-items-center text-nowrap"
               style={{ borderRadius: "8px" }}
               title="ออกจากระบบ"
             >

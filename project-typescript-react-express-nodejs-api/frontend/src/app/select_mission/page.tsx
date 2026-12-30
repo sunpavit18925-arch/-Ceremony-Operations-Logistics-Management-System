@@ -164,7 +164,7 @@ export default function SelectMissionPage() {
                   <th scope="col" className="text-center" style={{ width: "20%" }}>ชุดปฏิบัติงาน</th>
                   <th scope="col" className="text-center" style={{ width: "20%" }}>ยานพาหนะ</th>
                   {isHead && (
-                    <th scope="col" className="text-center" style={{ width: "20%" }}>จัดการ</th>
+                    <th scope="col" className="text-center text-nowrap" style={{ width: "24%", minWidth: "215px" }}>จัดการ</th>
                   )}
                 </tr>
               </thead>
@@ -269,10 +269,10 @@ export default function SelectMissionPage() {
                       </td>
                       {isHead && (
                         <td className="text-center">
-                          <div className="d-flex justify-content-center gap-2">
+                          <div className="d-flex justify-content-center align-items-center flex-nowrap gap-2">
                             <Link
                               href={`/manage_vehicle?job_id=${doc.id}`}
-                              className="btn btn-sm btn-primary rounded-pill px-3 py-2 d-inline-flex align-items-center text-white"
+                              className="btn btn-sm btn-primary rounded-pill px-3 py-2 d-inline-flex align-items-center text-white text-nowrap flex-shrink-0"
                               style={{
                                 background: "linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)",
                                 border: "none"
@@ -283,7 +283,7 @@ export default function SelectMissionPage() {
                             <button
                               type="button"
                               onClick={() => { setActiveDoc(doc); setShowBorrowModal(true); }}
-                              className="btn btn-outline-success px-3 py-2 rounded-pill btn-sm d-inline-flex align-items-center"
+                              className="btn btn-outline-success px-3 py-2 rounded-pill btn-sm d-inline-flex align-items-center text-nowrap flex-shrink-0"
                             >
                               <i className="bi bi-box-seam me-1"></i> ยืมอุปกรณ์
                             </button>

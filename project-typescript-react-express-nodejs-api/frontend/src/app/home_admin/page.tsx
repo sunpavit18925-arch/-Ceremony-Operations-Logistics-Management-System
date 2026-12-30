@@ -77,6 +77,18 @@ export default function HomeAdminPage() {
               </p>
             </Link>
           </div>
+
+          <div className="col-12 col-sm-6 col-md-4 col-lg-3">
+            <Link href="/view_system_logs" className="role-card text-decoration-none">
+              <div className="role-icon d-flex justify-content-center align-items-center gap-2 mb-2">
+                <i className="bi bi-clock-history text-primary"></i>
+              </div>
+              <h3 className="role-title">ประวัติการทำงานของระบบ</h3>
+              <p className="small text-muted mt-2 mb-0">
+                ตรวจสอบ Audit Log การสร้างเอกสาร มอบหมายงาน และจัดสรรทรัพยากร
+              </p>
+            </Link>
+          </div>
         </div>
       </div>
     </div>

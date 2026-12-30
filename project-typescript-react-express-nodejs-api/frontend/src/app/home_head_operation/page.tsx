@@ -13,7 +13,7 @@ export default function HomeHeadOperationPage() {
 
   const is_super = currentRole === "super_admin";
   const user_fullname = currentUser ? `${currentUser.fname || ''} ${currentUser.lname || ''}`.trim() : "หัวหน้าฝ่ายปฏิบัติการ";
-  const depart_name = currentUser?.department || "Ceremony Operations & Production Division";
+  const depart_name = currentUser?.department || "ฝ่ายปฏิบัติการและพิธีการ";
   const role_banner_text = is_super ? "เห็นเมนูหัวหน้าฝ่ายปฏิบัติการ" : "หัวหน้าฝ่ายปฏิบัติการ";
 
   useEffect(() => {

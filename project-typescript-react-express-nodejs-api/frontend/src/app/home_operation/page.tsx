@@ -9,7 +9,7 @@ export default function HomeOperationPage() {
   const { currentUser, currentRole } = useDemo();
   const is_super = currentRole === "super_admin";
   const user_fullname = currentUser ? `${currentUser.fname || ''} ${currentUser.lname || ''}`.trim() : "ฝ่ายปฏิบัติการ";
-  const depart_name = currentUser?.department || "Ceremony Operations & Production Division";
+  const depart_name = currentUser?.department || "ฝ่ายปฏิบัติการและพิธีการ";
   const role_banner_text = is_super ? "เห็นเมนูฝ่ายปฏิบัติการ" : "ฝ่ายปฏิบัติการ";
 
   return (
