@@ -189,7 +189,7 @@ export default function WorkflowPage() {
                 icon: "bi-file-earmark-arrow-down",
                 color: "text-primary",
                 btnClass: "btn-outline-primary",
-                btnLabel: "ไปหน้า Admin2",
+                btnLabel: "ไปหน้า Admin",
                 roleId: "admin" as RoleType,
                 path: "/admin2",
               },
