@@ -145,7 +145,7 @@ export default function Navbar() {
     >
       <div className="container-fluid px-3">
         <div className="d-flex align-items-center">
-          <Link className="navbar-brand fw-semibold d-flex align-items-center me-2 me-xl-3 text-nowrap" href="/welcome">
+          <Link className="navbar-brand fw-semibold d-flex align-items-center me-2 text-nowrap" href="/welcome">
             <ComsLogo size={36} className="me-2" decorative />
             COMS Portal
             {currentRoleBadge && (
@@ -294,7 +294,7 @@ export default function Navbar() {
             )}
           </ul>
 
-          <div className="d-flex align-items-center gap-2 ms-xl-auto mt-3 mt-xl-0 flex-shrink-0">
+          <div className="d-flex align-items-center gap-1 ms-xl-auto mt-3 mt-xl-0 flex-shrink-0">
             <div className="text-white text-end me-2 d-none d-xxl-block">
               <div className="fw-semibold small text-nowrap" style={{ lineHeight: 1.2 }}>
                 {displayName}
