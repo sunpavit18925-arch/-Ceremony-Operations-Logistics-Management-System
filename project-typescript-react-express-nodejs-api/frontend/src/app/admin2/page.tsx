@@ -42,6 +42,8 @@ export default function Admin2Page() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [viewingDoc, setViewingDoc] = useState<any>(null);
   const [editingDoc, setEditingDoc] = useState<any>(null);
+  const [deletingDoc, setDeletingDoc] = useState<{ id: number; docName: string } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   // Compute default fiscal year matching PHP
   const defaultFiscalYear = useMemo(() => {
@@ -209,18 +211,26 @@ export default function Admin2Page() {
     }
   };
 
-  const handleDelete = async (id: number, docName: string) => {
-    if (!confirm(`⚠️ คุณแน่ใจหรือไม่ว่าต้องการลบหนังสือ: \n\n"${docName}"\n\nการกระทำนี้ไม่สามารถย้อนกลับได้ ?`)) {
-      return;
-    }
-    const res = await api.deleteDocument(id, currentRole);
-    if (res.success) {
-      setSuccessMsg("ลบข้อมูลเรียบร้อยแล้ว");
-      fetchDocs();
-      setTimeout(() => setSuccessMsg(""), 3000);
-    } else {
-      setErrorMsg(res.message || res.error || "เกิดข้อผิดพลาดในการลบ");
-      setTimeout(() => setErrorMsg(""), 3000);
+  const handleDelete = (id: number, docName: string) => {
+    setDeletingDoc({ id, docName });
+  };
+
+  const confirmDelete = async () => {
+    if (!deletingDoc) return;
+    setIsDeleting(true);
+    try {
+      const res = await api.deleteDocument(deletingDoc.id, currentRole);
+      if (res.success) {
+        setSuccessMsg("ลบข้อมูลเรียบร้อยแล้ว");
+        setDeletingDoc(null);
+        fetchDocs();
+        setTimeout(() => setSuccessMsg(""), 3000);
+      } else {
+        setErrorMsg(res.message || res.error || "เกิดข้อผิดพลาดในการลบ");
+        setTimeout(() => setErrorMsg(""), 3000);
+      }
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -376,25 +386,50 @@ export default function Admin2Page() {
                 </h5>
                 <div
                   className="d-flex flex-column flex-md-row gap-2 align-items-md-center w-100"
-                  style={{ maxWidth: "450px", justifyContent: "flex-end" }}
+                  style={{ maxWidth: "560px", justifyContent: "flex-end" }}
                 >
-                  {/* Search Box */}
-                  <div className="position-relative w-100">
-                    <span className="position-absolute top-50 start-0 translate-middle-y ms-3 text-muted">
-                      <i className="bi bi-search"></i>
-                    </span>
-                    <input
-                      type="text"
-                      className="form-control bg-light border-0 shadow-sm ps-5 py-2"
-                      style={{ borderRadius: "20px" }}
-                      placeholder="ค้นหาเลขรับ, ชื่องาน, สถานที่..."
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                    />
-                  </div>
+                  {/* Search Box (auto-filters after 250ms debounce or on submit) */}
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void fetchDocs();
+                    }}
+                    className="d-flex align-items-center gap-2 w-100"
+                  >
+                    <div className="position-relative flex-grow-1">
+                      <span className="position-absolute top-50 start-0 translate-middle-y ms-3 text-muted">
+                        <i className="bi bi-search"></i>
+                      </span>
+                      <input
+                        type="text"
+                        className="form-control bg-light border-0 shadow-sm ps-5 pe-5 py-2"
+                        style={{ borderRadius: "20px" }}
+                        placeholder="ค้นหาเลขรับ, ชื่องาน, สถานที่..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                      />
+                      {search && (
+                        <button
+                          type="button"
+                          onClick={() => setSearch("")}
+                          className="btn btn-sm border-0 position-absolute top-50 end-0 translate-middle-y me-2 text-muted p-1"
+                          title="ล้างคำค้นหา"
+                          aria-label="ล้างคำค้นหา"
+                        >
+                          <i className="bi bi-x-circle-fill"></i>
+                        </button>
+                      )}
+                    </div>
+                    <button
+                      type="submit"
+                      className="btn btn-outline-primary rounded-pill px-3 py-2 text-nowrap flex-shrink-0"
+                    >
+                      <i className="bi bi-search me-1"></i> ค้นหา
+                    </button>
+                  </form>
                   <button
                     type="button"
-                    className="btn btn-primary-gradient px-4 py-2 fw-bold rounded-pill shadow-sm text-nowrap"
+                    className="btn btn-primary-gradient px-4 py-2 fw-bold rounded-pill shadow-sm text-nowrap flex-shrink-0"
                     onClick={() => setShowAddModal(true)}
                   >
                     <i className="bi bi-plus-lg me-1"></i> เพิ่ม
@@ -1534,6 +1569,90 @@ export default function Admin2Page() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* ========================================================= */}
+      {/* MODAL 4: ยืนยันการลบข้อมูล (Custom Theme-Aware Modal)      */}
+      {/* ========================================================= */}
+      {deletingDoc && (
+        <div
+          className="modal fade show d-block"
+          tabIndex={-1}
+          role="dialog"
+          aria-modal="true"
+          style={{ backgroundColor: "rgba(15, 23, 42, 0.55)", zIndex: 1060 }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !isDeleting) setDeletingDoc(null);
+          }}
+        >
+          <div className="modal-dialog modal-dialog-centered">
+            <div
+              className="modal-content shadow-lg border-0"
+              style={{
+                borderRadius: "1.25rem",
+                backgroundColor: "var(--app-surface)",
+                color: "var(--app-text)",
+                border: "1px solid var(--app-border)",
+              }}
+            >
+              <div className="modal-header border-bottom px-4 py-3" style={{ borderColor: "var(--app-border)" }}>
+                <h5 className="modal-title fw-bold d-flex align-items-center gap-2 text-danger mb-0">
+                  <i className="bi bi-exclamation-triangle-fill"></i>
+                  ยืนยันการลบหนังสือราชการ
+                </h5>
+                <button
+                  type="button"
+                  className="btn-close"
+                  disabled={isDeleting}
+                  onClick={() => setDeletingDoc(null)}
+                  aria-label="Close"
+                />
+              </div>
+              <div className="modal-body px-4 py-4">
+                <p className="mb-2">คุณแน่ใจหรือไม่ว่าต้องการลบหนังสือรายการนี้?</p>
+                <div
+                  className="p-3 rounded-3 mb-2 fw-semibold"
+                  style={{
+                    backgroundColor: "var(--app-muted-bg)",
+                    border: "1px solid var(--app-border)",
+                    color: "var(--app-heading)",
+                  }}
+                >
+                  &ldquo;{deletingDoc.docName}&rdquo;
+                </div>
+                <small style={{ color: "var(--app-muted)" }}>
+                  การกระทำนี้ไม่สามารถย้อนกลับได้ (สามารถกู้คืนชุดข้อมูลจำลองได้ด้วยปุ่ม Reset Demo)
+                </small>
+              </div>
+              <div className="modal-footer border-top px-4 py-3" style={{ borderColor: "var(--app-border)" }}>
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary rounded-pill px-4"
+                  disabled={isDeleting}
+                  onClick={() => setDeletingDoc(null)}
+                >
+                  ยกเลิก
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-danger rounded-pill px-4 fw-semibold"
+                  disabled={isDeleting}
+                  onClick={confirmDelete}
+                >
+                  {isDeleting ? (
+                    <>
+                      <span className="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                      กำลังลบ...
+                    </>
+                  ) : (
+                    <>
+                      <i className="bi bi-trash3-fill me-1"></i> ยืนยันการลบ
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

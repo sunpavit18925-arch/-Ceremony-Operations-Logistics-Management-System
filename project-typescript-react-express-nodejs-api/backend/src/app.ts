@@ -36,8 +36,13 @@ export const createApp = (): Application => {
     });
   });
 
-  // REST API Routes
-  app.use("/api/demo", demoRoutes);
+  // REST API Routes (never cache live demo mutations/logs)
+  app.use("/api/demo", (_req: Request, res: Response, next) => {
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+    res.setHeader("Pragma", "no-cache");
+    res.setHeader("Expires", "0");
+    next();
+  }, demoRoutes);
 
   // Error handling
   app.use(notFoundHandler);

@@ -17,7 +17,6 @@ export default function HomeAdminPage() {
   useEffect(() => {
     prefetchApi("/users", currentRole);
     prefetchApi("/documents?page=1&limit=25&search=", currentRole);
-    prefetchApi("/logs?page=1&limit=25&search=", currentRole);
   }, [currentRole]);
 
   return (

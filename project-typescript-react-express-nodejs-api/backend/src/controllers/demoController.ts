@@ -164,7 +164,7 @@ export const createDocument = (req: DemoRequest, res: Response): void => {
     jobType: body.jobType,
     jobTypeOther: body.jobTypeOther || "",
     hostAgency: body.hostAgency || "สำนักงานปลัดกระทรวงมหาดไทย",
-    hostAffiliation: body.hostAgencyAffiliation || body.hostAffiliation || "กระทรวงมหาดไทย",
+    hostAffiliation: body.hostAgencyAffiliation || body.hostAffiliation || "",
     dptReceiveNumber: body.dptReceiveNumber || "",
     dptReceiveDate: body.dptReceiveDate || "",
     divisionReceiveNumber: body.divisionReceiveNumber || docNumber,
@@ -227,8 +227,11 @@ export const updateDocument = (req: DemoRequest, res: Response): void => {
   }
   if (b.divisionReceiveDate !== undefined) doc.divisionReceiveDate = b.divisionReceiveDate;
   if (b.hostAgency !== undefined) doc.hostAgency = b.hostAgency;
-  if (b.hostAgencyAffiliation !== undefined) doc.hostAffiliation = b.hostAgencyAffiliation;
-  if (b.hostAffiliation !== undefined) doc.hostAffiliation = b.hostAffiliation;
+  if (b.hostAgencyAffiliation !== undefined) {
+    doc.hostAffiliation = b.hostAgencyAffiliation;
+  } else if (b.hostAffiliation !== undefined) {
+    doc.hostAffiliation = b.hostAffiliation;
+  }
   if (b.sourceDocNumber !== undefined) doc.sourceDocNumber = b.sourceDocNumber;
   if (b.description !== undefined) doc.description = b.description;
   if (b.venueName !== undefined) doc.venueName = b.venueName;

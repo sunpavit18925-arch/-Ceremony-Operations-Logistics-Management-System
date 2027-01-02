@@ -67,11 +67,15 @@ export function subscribeApiLoading(listener: ApiLoadingListener): () => void {
 }
 
 export async function apiFetch(input: string, init?: RequestInit): Promise<Response> {
+  const method = (init?.method || "GET").toUpperCase();
   pendingCount += 1;
   notifyLoadingListeners();
   try {
-    const res = await fetch(input, init);
+    const res = await fetch(input, { cache: "no-store", ...init });
     hasConnectedOnce = true;
+    if (method !== "GET" && res.ok) {
+      clearApiCache();
+    }
     return res;
   } finally {
     pendingCount = Math.max(0, pendingCount - 1);
@@ -103,6 +107,7 @@ export async function apiRequest<T = any>(
 
   try {
     const res = await fetch(`${API_BASE}${endpoint}`, {
+      cache: "no-store",
       ...fetchOptions,
       headers,
     });
@@ -110,7 +115,10 @@ export async function apiRequest<T = any>(
     hasConnectedOnce = true;
     if (data?.success) {
       if (method === "GET") {
-        responseCache.set(getCacheKey(endpoint, demoRole), data);
+        // Keep Audit Logs always fresh from the server
+        if (!endpoint.startsWith("/logs")) {
+          responseCache.set(getCacheKey(endpoint, demoRole), data);
+        }
       } else {
         // Invalidate cache after mutations so fresh server data is displayed.
         clearApiCache();

@@ -9,9 +9,11 @@ import { ComsLogo } from "@/components/branding/SystemBrand";
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { currentUser, currentRole, isInitialized, logout, effectiveZone, setEffectiveZone } = useDemo();
+  const { currentUser, currentRole, isInitialized, logout, resetAllData, isResetting, effectiveZone, setEffectiveZone } = useDemo();
   const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [showResetModal, setShowResetModal] = useState<boolean>(false);
+  const [resetSuccessToast, setResetSuccessToast] = useState<boolean>(false);
 
   // If not hydrated yet, not logged in, or on root login page or welcome page, hide navbar
   if (!isInitialized || !currentUser || pathname === "/" || pathname === "/welcome") {
@@ -63,6 +65,13 @@ export default function Navbar() {
     setDropdownOpen(false);
     setMobileMenuOpen(false);
     router.push(targetUrl);
+  };
+
+  const handleConfirmReset = async () => {
+    await resetAllData();
+    setShowResetModal(false);
+    setResetSuccessToast(true);
+    window.setTimeout(() => setResetSuccessToast(false), 3000);
   };
 
   const displayName = currentUser ? `${currentUser.fname || ''} ${currentUser.lname || ''}`.trim() : "";
@@ -294,6 +303,17 @@ export default function Navbar() {
                 ({roleNameMap[user_role] || user_role})
               </small>
             </div>
+            <button
+              type="button"
+              onClick={() => setShowResetModal(true)}
+              disabled={isResetting}
+              className="btn btn-outline-warning btn-sm d-flex align-items-center text-nowrap"
+              style={{ borderRadius: "8px" }}
+              title="รีเซ็ตข้อมูลเดโมกลับสู่ค่าเริ่มต้น"
+            >
+              <i className={`bi ${isResetting ? "bi-hourglass-split" : "bi-arrow-counterclockwise"} me-1`}></i>
+              {isResetting ? "กำลังรีเซ็ต..." : "Reset Demo"}
+            </button>
             <Link
               href="/"
               className="btn btn-outline-light btn-sm d-flex align-items-center text-nowrap"
@@ -313,6 +333,90 @@ export default function Navbar() {
           </div>
         </div>
       </div>
+
+      {/* Reset Demo Confirmation Modal */}
+      {showResetModal && (
+        <div
+          className="modal fade show d-block"
+          tabIndex={-1}
+          role="dialog"
+          aria-modal="true"
+          style={{ backgroundColor: "rgba(15, 23, 42, 0.55)", zIndex: 2050 }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !isResetting) setShowResetModal(false);
+          }}
+        >
+          <div className="modal-dialog modal-dialog-centered">
+            <div
+              className="modal-content border-0 shadow-lg"
+              style={{
+                borderRadius: "1rem",
+                backgroundColor: "var(--app-surface)",
+                color: "var(--app-text)",
+                border: "1px solid var(--app-border)",
+              }}
+            >
+              <div className="modal-header border-bottom" style={{ borderColor: "var(--app-border)" }}>
+                <h5 className="modal-title fw-bold d-flex align-items-center gap-2" style={{ color: "var(--app-heading)" }}>
+                  <i className="bi bi-arrow-counterclockwise text-warning"></i>
+                  ยืนยันการรีเซ็ตข้อมูลเดโม
+                </h5>
+                <button
+                  type="button"
+                  className="btn-close"
+                  disabled={isResetting}
+                  onClick={() => setShowResetModal(false)}
+                  aria-label="Close"
+                />
+              </div>
+              <div className="modal-body py-3">
+                <p className="mb-1">
+                  ต้องการรีเซ็ตข้อมูลจำลองทั้งหมด (หนังสือราชการ, ผู้ใช้งาน, การจัดรถ, การยืมอุปกรณ์ และ Audit Log) กลับสู่ค่าเริ่มต้นใช่หรือไม่?
+                </p>
+                <small style={{ color: "var(--app-muted)" }}>
+                  ข้อมูลที่สร้างหรือแก้ไขระหว่างการทดสอบจะถูกล้างและกู้คืนเป็นชุดข้อมูลเดโมตั้งต้น
+                </small>
+              </div>
+              <div className="modal-footer border-top" style={{ borderColor: "var(--app-border)" }}>
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary rounded-pill px-3"
+                  disabled={isResetting}
+                  onClick={() => setShowResetModal(false)}
+                >
+                  ยกเลิก
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-warning text-dark fw-semibold rounded-pill px-4"
+                  disabled={isResetting}
+                  onClick={handleConfirmReset}
+                >
+                  {isResetting ? "กำลังรีเซ็ต..." : "ยืนยัน Reset Demo"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Reset Success Toast */}
+      {resetSuccessToast && (
+        <div
+          role="status"
+          style={{
+            position: "fixed",
+            bottom: "1.25rem",
+            right: "1.25rem",
+            zIndex: 2060,
+          }}
+        >
+          <div className="alert alert-success shadow-lg mb-0 d-flex align-items-center gap-2 rounded-3 py-2 px-3">
+            <i className="bi bi-check-circle-fill"></i>
+            <span className="small fw-semibold">รีเซ็ตข้อมูลเดโมกลับสู่ค่าเริ่มต้นแล้ว</span>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }

@@ -11,7 +11,7 @@ import type { SystemLog } from "@/types";
 export default function ViewSystemLogsPage() {
   const { currentRole, isInitialized } = useDemo();
   const [searchQuery, setSearchQuery] = useState("");
-  const { data: filteredLogs, pagination, setPage, loading, error } = usePagedResource<SystemLog>(
+  const { data: filteredLogs, refresh: refreshLogs, pagination, setPage, loading, error } = usePagedResource<SystemLog>(
     "/logs", currentRole, searchQuery, isInitialized
   );
 
@@ -68,18 +68,30 @@ export default function ViewSystemLogsPage() {
                 ทั้งหมด {pagination.total} รายการ
               </span>
             </div>
-            <div className="position-relative" style={{ width: "100%", maxWidth: "320px" }}>
-              <span className="position-absolute top-50 start-0 translate-middle-y ms-3 text-muted">
-                <i className="bi bi-search"></i>
-              </span>
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="form-control ps-5 py-2"
-                style={{ borderRadius: "0.75rem", border: "1px solid var(--app-border)" }}
-                placeholder="ค้นหาประวัติ..."
-              />
+            <div className="d-flex align-items-center gap-2 w-100" style={{ maxWidth: "420px" }}>
+              <div className="position-relative flex-grow-1">
+                <span className="position-absolute top-50 start-0 translate-middle-y ms-3 text-muted">
+                  <i className="bi bi-search"></i>
+                </span>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="form-control ps-5 py-2"
+                  style={{ borderRadius: "0.75rem", border: "1px solid var(--app-border)" }}
+                  placeholder="ค้นหาประวัติ..."
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => void refreshLogs()}
+                disabled={loading}
+                className="btn btn-outline-primary py-2 px-3 text-nowrap flex-shrink-0"
+                style={{ borderRadius: "0.75rem" }}
+                title="รีเฟรชประวัติการทำงาน"
+              >
+                <i className="bi bi-arrow-clockwise me-1"></i>รีเฟรช
+              </button>
             </div>
           </div>
 
